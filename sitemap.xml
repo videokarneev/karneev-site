@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://karneev.org/</loc></url>
-  <url><loc>https://karneev.org/interactive_3d/</loc></url>
-  <url><loc>https://karneev.org/visual_production/</loc></url>
-  <url><loc>https://karneev.org/personal_work/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://karneev.org/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/"/></url>
+  <url><loc>https://karneev.org/interactive_3d/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/interactive_3d/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/interactive_3d/"/></url>
+  <url><loc>https://karneev.org/visual_production/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/visual_production/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/visual_production/"/></url>
+  <url><loc>https://karneev.org/personal_work/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/personal_work/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/personal_work/"/></url>
+  <url><loc>https://karneev.org/ru/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/"/></url>
+  <url><loc>https://karneev.org/ru/interactive_3d/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/interactive_3d/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/interactive_3d/"/></url>
+  <url><loc>https://karneev.org/ru/visual_production/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/visual_production/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/visual_production/"/></url>
+  <url><loc>https://karneev.org/ru/personal_work/</loc><xhtml:link rel="alternate" hreflang="en" href="https://karneev.org/personal_work/"/><xhtml:link rel="alternate" hreflang="ru" href="https://karneev.org/ru/personal_work/"/></url>
 </urlset>
