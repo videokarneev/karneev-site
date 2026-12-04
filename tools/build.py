@@ -48,15 +48,6 @@ VIDEOS = [  # (youtube id, title)
     ("vbfhEeqHtXk", "A building model presentation with a block selector"),
 ]
 
-VIEWER = "https://webgl-viewer-jet.vercel.app/?player=1&transparent=1&scene=https%3A%2F%2Fwebgl-viewer-jet.vercel.app%2Fscenes%2F{}%2Fscene.json"
-LAB = [  # (scene folder, title)
-    ("thelordoftherings", "The Lord of the Rings"),
-    ("phone-ring", "Ring"),
-    ("mtg", "MTG"),
-    ("rain", "Rain"),
-    ("mk", "MK"),
-]
-
 PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
     ("3D photo compositing", "A 3D object integrated into a real photograph with matched light and perspective.", [1, 2]),
     ("Plan to reality", "Turning floor plans and drawings into a readable photorealistic layout.", [3, 4]),
@@ -147,21 +138,23 @@ def footer():
 </div></footer>"""
 
 
-def poster(name):
-    f = f"/assets/img/scenes/{name}.webp"
-    return f if os.path.exists(ROOT + f) else None
+def video(vid, title):
+    """Click-to-play YouTube tile: the player loads only after the click."""
+    src = f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&rel=0"
+    return (f'<div class="item"><div class="media"><button class="play" data-src="{e(src)}" aria-label="{e(title)}" '
+            f'style="background-image:url(/assets/img/video/{vid}.webp)"><span class="pbtn">Play video</span></button></div>'
+            f'<h3>{e(title)}</h3></div>')
 
 
-def play(src, label, poster=None):
-    bg = f' style="background-image:url({poster})"' if poster else ""
-    return f'<button class="play" data-src="{e(src)}" aria-label="{e(label)}"{bg}><span class="pbtn">{"Play video" if "youtube" in src else "Launch 3D scene"}</span></button>'
+# Shows a random set of tiles on every page load (CSS hides all but the first three)
+SHUFFLE = ('<script>(function(g){var a=[].slice.call(g.children),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));'
+           't=a[i];a[i]=a[j];a[j]=t}a.forEach(function(x){g.appendChild(x)})})(document.currentScript.previousElementSibling)</script>')
 
 
 def home():
     p = PERSON
     tools = "".join(f'<div class="tool"><b>{i:02d}</b><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(TOOLS, 1))
-    vp_big = img("vp", 8)[1]
-    pw_big = img("pw", 18)[1]
+    picks = "".join(video(vid, title) for vid, title in VIDEOS)
     body = f"""<div class="wrap">
 <section class="hero">
   <div>
@@ -176,11 +169,8 @@ def home():
 <section>
   <p class="eyebrow">Portfolio</p>
   <h2>Selected work</h2>
-  <div class="cards">
-    <a class="card" href="/interactive_3d/"><img src="/assets/img/video/KpIFWx_GQXo.webp" alt="" loading="lazy"><div class="label"><h3>Interactive 3D</h3><span>WebGL scenes for real estate and architecture</span></div></a>
-    <a class="card" href="/visual_production/"><img src="{vp_big}" alt="" loading="lazy"><div class="label"><h3>Visual Production</h3><span>3D visualization, compositing, product renders</span></div></a>
-    <a class="card" href="/personal_work/"><img src="{pw_big}" alt="" loading="lazy"><div class="label"><h3>Personal Work</h3><span>Authorial photography</span></div></a>
-  </div>
+  <div class="picks">{picks}</div>{SHUFFLE}
+  <div class="btns more"><a class="btn" href="/interactive_3d/">All Interactive 3D projects</a><a class="btn" href="/visual_production/">Visual Production</a><a class="btn" href="/personal_work/">Personal Work</a></div>
 </section>
 
 <section>
@@ -197,12 +187,7 @@ def home():
 
 def interactive():
     t, d, src = FEATURED
-    vids = "".join(
-        f'<div class="item"><div class="media">{play(f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&rel=0", title, f"/assets/img/video/{vid}.webp")}</div><h3>{e(title)}</h3></div>'
-        for vid, title in VIDEOS)
-    lab = "".join(
-        f'<div class="item"><div class="media">{play(VIEWER.format(s), title, poster(s))}</div><h3>{e(title)}</h3><p>Real-time scene in my own WebGL viewer.</p></div>'
-        for s, title in LAB)
+    vids = "".join(video(vid, title) for vid, title in VIDEOS)
     body = f"""<div class="wrap">
 <header class="page-head">
   <p class="eyebrow">Portfolio</p>
@@ -210,17 +195,12 @@ def interactive():
   <p>Interactive 3D scenes let people explore architecture and objects directly in the browser. I build WebGL solutions for presenting real estate, architectural projects and visual concepts, where users can freely navigate the space and interact with the environment.</p>
 </header>
 <section class="featured">
-  <div class="media">{play(src, t, poster("apartment"))}</div>
+  <div class="media"><iframe src="{e(src)}" title="{e(t)}" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>
   <h3>{e(t)}</h3><p class="sub" style="margin:0">{e(d)}</p>
 </section>
 <section>
   <h2>Projects</h2>
   <div class="grid2">{vids}</div>
-</section>
-<section>
-  <h2>Real-time experiments</h2>
-  <p class="sub">Scenes running live in a WebGL viewer I develop. They load on click.</p>
-  <div class="grid2">{lab}</div>
 </section>
 </div>"""
     return page("/interactive_3d/", "Interactive 3D & WebGL — Viktor Karneev",
