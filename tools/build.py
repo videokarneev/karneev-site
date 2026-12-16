@@ -56,8 +56,8 @@ T = {
     "home_title": {"en": "Viktor Karneev — Interactive 3D & Visual Production",
                    "ru": "Виктор Карнеев — интерактивное 3D и визуальный продакшен"},
     "home_desc": {
-        "en": "Viktor Karneev creates interactive WebGL scenes for real estate and architecture, photorealistic 3D visualizations and compositing. Based in Batumi, working worldwide.",
-        "ru": "Виктор Карнеев создаёт интерактивные WebGL-сцены для недвижимости и архитектуры, фотореалистичные 3D-визуализации и композитинг. Батуми, работа с компаниями по всему миру."},
+        "en": "Viktor Karneev creates interactive WebGL scenes for real estate and architecture, photorealistic 3D visualizations and compositing. Based in Armenia, working worldwide.",
+        "ru": "Виктор Карнеев создаёт интерактивные WebGL-сцены для недвижимости и архитектуры, фотореалистичные 3D-визуализации и композитинг. Армения, работа с компаниями по всему миру."},
     "i3d_intro": {
         "en": "Interactive 3D scenes let people explore architecture and objects directly in the browser. I build WebGL solutions for presenting real estate, architectural projects and visual concepts, where users can freely navigate the space and interact with the environment.",
         "ru": "Интерактивные 3D-сцены позволяют изучать архитектуру и объекты прямо в браузере. Я создаю WebGL-решения для презентации недвижимости, архитектурных проектов и визуальных концепций, где пользователь свободно перемещается по пространству и взаимодействует с окружением."},
@@ -80,8 +80,8 @@ T = {
     "pw_title": {"en": "Personal Work — Photography — Viktor Karneev", "ru": "Личные работы — фотография — Виктор Карнеев"},
     "pw_desc": {"en": "Authorial photography by Viktor Karneev: portraits, staged scenes and landscapes.",
                 "ru": "Авторская фотография Виктора Карнеева: портреты, постановочные сцены и пейзажи."},
-    "foot_h": {"en": "Based in Batumi,<br>working with companies worldwide.",
-               "ru": "Нахожусь в Батуми,<br>работаю с компаниями по всему миру."},
+    "foot_h": {"en": "Based in Armenia,<br>working with companies worldwide.",
+               "ru": "Нахожусь в Армении,<br>работаю с компаниями по всему миру."},
     "write_email": {"en": "Write an email", "ru": "Написать на почту"},
     "phone": {"en": "Phone", "ru": "Телефон"},
 }
@@ -206,7 +206,7 @@ def page(lang, path, title, desc, body, og_image="/assets/img/common/portrait.we
         alternates += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n'
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": PERSON["name"][lang],
                      "jobTitle": PERSON["role"][lang], "email": "mailto:" + PERSON["email"], "url": SITE + pre + "/",
-                     "address": {"@type": "PostalAddress", "addressLocality": "Batumi", "addressCountry": "GE"},
+                     "address": {"@type": "PostalAddress", "addressCountry": "AM"},
                      "sameAs": [PERSON["linkedin"], PERSON["instagram"], PERSON["telegram"]]}, ensure_ascii=False)
     return f"""<!doctype html>
 <html lang="{lang}">
