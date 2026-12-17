@@ -23,7 +23,7 @@ PERSON = {
     "name": {"en": "Viktor Karneev", "ru": "Виктор Карнеев"},
     "role": {"en": "Interactive 3D & Visual Production Specialist",
              "ru": "Специалист по интерактивному 3D и визуальному продакшену"},
-    "phone": "+995 551 591 992",
+    "phone": "+374 44 151 988",
     "email": "karneev.contact@gmail.com",
     "telegram": "https://t.me/Karneev88",
     "instagram": "https://www.instagram.com/karneev_photo",
@@ -56,8 +56,8 @@ T = {
     "home_title": {"en": "Viktor Karneev — Interactive 3D & Visual Production",
                    "ru": "Виктор Карнеев — интерактивное 3D и визуальный продакшен"},
     "home_desc": {
-        "en": "Viktor Karneev creates interactive WebGL scenes for real estate and architecture, photorealistic 3D visualizations and compositing. Based in Batumi, working worldwide.",
-        "ru": "Виктор Карнеев создаёт интерактивные WebGL-сцены для недвижимости и архитектуры, фотореалистичные 3D-визуализации и композитинг. Батуми, работа с компаниями по всему миру."},
+        "en": "Viktor Karneev creates interactive WebGL scenes for real estate and architecture, photorealistic 3D visualizations and compositing. Based in Armenia, working worldwide.",
+        "ru": "Виктор Карнеев создаёт интерактивные WebGL-сцены для недвижимости и архитектуры, фотореалистичные 3D-визуализации и композитинг. Армения, работа с компаниями по всему миру."},
     "i3d_intro": {
         "en": "Interactive 3D scenes let people explore architecture and objects directly in the browser. I build WebGL solutions for presenting real estate, architectural projects and visual concepts, where users can freely navigate the space and interact with the environment.",
         "ru": "Интерактивные 3D-сцены позволяют изучать архитектуру и объекты прямо в браузере. Я создаю WebGL-решения для презентации недвижимости, архитектурных проектов и визуальных концепций, где пользователь свободно перемещается по пространству и взаимодействует с окружением."},
@@ -80,8 +80,8 @@ T = {
     "pw_title": {"en": "Personal Work — Photography — Viktor Karneev", "ru": "Личные работы — фотография — Виктор Карнеев"},
     "pw_desc": {"en": "Authorial photography by Viktor Karneev: portraits, staged scenes and landscapes.",
                 "ru": "Авторская фотография Виктора Карнеева: портреты, постановочные сцены и пейзажи."},
-    "foot_h": {"en": "Based in Batumi,<br>working with companies worldwide.",
-               "ru": "Нахожусь в Батуми,<br>работаю с компаниями по всему миру."},
+    "foot_h": {"en": "Based in Armenia,<br>working with companies worldwide.",
+               "ru": "Нахожусь в Армении,<br>работаю с компаниями по всему миру."},
     "write_email": {"en": "Write an email", "ru": "Написать на почту"},
     "phone": {"en": "Phone", "ru": "Телефон"},
 }
@@ -167,14 +167,10 @@ V2 = {
     "intro": {
         "en": "Interactive 3D lets buyers explore a project directly in the browser: pick an apartment, look around the territory, check the location. Below are four kinds of tools I build for real estate developers. Every project can be watched as a short video or opened live.",
         "ru": "Интерактивное 3D позволяет покупателю изучать проект прямо в браузере: выбрать квартиру, осмотреть территорию, оценить локацию. Ниже четыре типа инструментов, которые я делаю для застройщиков. Каждый проект можно посмотреть в коротком видео или открыть вживую."},
-    "role": {
-        "en": "The projects were made at XR Place, the proptech startup I co-founded. My part: 3D graphics, interface and scene optimization.",
-        "ru": "Проекты сделаны в XR Place — проптех-стартапе, сооснователем которого я являюсь. Моя часть: графика, интерфейс и оптимизация сцен."},
     "watch": {"en": "Watch video", "ru": "Смотреть видео"},
     "open": {"en": "Open live", "ru": "Открыть вживую"},
     "demo": {"en": "Demo", "ru": "Демо"},
     "case": {"en": "Client project", "ru": "Проект для клиента"},
-    "live_label": {"en": "Demo — try it right here", "ru": "Демо — попробуйте прямо здесь"},
     "fs_on": {"en": "Full screen", "ru": "На весь экран"},
     "fs_off": {"en": "Exit full screen", "ru": "Свернуть"},
     "title": {"en": "Interactive 3D for real estate — Viktor Karneev", "ru": "Интерактивное 3D для недвижимости — Виктор Карнеев"},
@@ -307,7 +303,7 @@ def page(lang, path, title, desc, body, og_image="/assets/img/common/portrait.we
         alternates += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n'
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": PERSON["name"][lang],
                      "jobTitle": PERSON["role"][lang], "email": "mailto:" + PERSON["email"], "url": SITE + pre + "/",
-                     "address": {"@type": "PostalAddress", "addressLocality": "Batumi", "addressCountry": "GE"},
+                     "address": {"@type": "PostalAddress", "addressCountry": "AM"},
                      "sameAs": [PERSON["linkedin"], PERSON["instagram"], PERSON["telegram"]]}, ensure_ascii=False)
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -474,25 +470,24 @@ def case_card(c, lang):
 def interactive_v2(lang):
     """Test version of the Interactive 3D page: projects grouped by product type."""
     sections = ""
-    for i, sec in enumerate(V2_SECTIONS, 1):
+    for sec in V2_SECTIONS:
         f = sec.get("featured")
         featured = ""
         if f:  # a scene that works right on the page, without any extra click
-            featured = (f'<div class="embed"><p class="tag">{V2["live_label"][lang]}</p>'
+            featured = (f'<div class="embed">'
                         f'<div class="stage is-live" data-title="{e(f["title"][lang])}"><div class="media"><iframe src="{e(f["src"])}" '
                         f'title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>'
                         f'{stage_bar(lang, False)}</div>'
                         f'<h3>{e(f["title"][lang])}</h3><p>{e(f["desc"][lang])}</p></div>')
         cards = "".join(case_card(c, lang) for c in sec["cases"])
         grid = f'<div class="cases">{cards}</div>' if cards else ""
-        sections += (f'<section class="kind"><p class="eyebrow">{i:02d}</p><h2>{sec["title"][lang]}</h2>'
+        sections += (f'<section class="kind"><h2>{sec["title"][lang]}</h2>'
                      f'<p class="sub">{sec["sub"][lang]}</p>{featured}{grid}</section>')
     body = f"""<div class="wrap">
 <header class="page-head">
   <p class="eyebrow">{T["portfolio"][lang]}</p>
   <h1>{T["nav_i3d"][lang]}</h1>
   <p>{V2["intro"][lang]}</p>
-  <p class="role-note">{V2["role"][lang]}</p>
 </header>
 {sections}
 </div>"""

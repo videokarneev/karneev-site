@@ -123,7 +123,6 @@ h3{font-size:19px;margin:0 0 6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* ---- Interactive 3D v2: projects grouped by product type ---- */
-.role-note{margin-top:18px!important;font-size:15px!important;color:var(--muted)!important;border-left:2px solid var(--accent);padding-left:14px}
 .kind{padding:48px 0;border-top:1px solid var(--line)}
 .kind .sub{margin-bottom:28px}
 .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}
