@@ -2,3 +2,4 @@ tools/src-originals/
 __pycache__/
 .DS_Store
 *.zip
+tools/cv/extra/*.pdf
