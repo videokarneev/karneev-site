@@ -58,14 +58,9 @@ T = {
     "home_desc": {
         "en": "Viktor Karneev creates interactive WebGL scenes for real estate and architecture, photorealistic 3D visualizations and compositing. Based in Armenia, working worldwide.",
         "ru": "Виктор Карнеев создаёт интерактивные WebGL-сцены для недвижимости и архитектуры, фотореалистичные 3D-визуализации и композитинг. Армения, работа с компаниями по всему миру."},
-    "i3d_intro": {
-        "en": "Interactive 3D scenes let people explore architecture and objects directly in the browser. I build WebGL solutions for presenting real estate, architectural projects and visual concepts, where users can freely navigate the space and interact with the environment.",
-        "ru": "Интерактивные 3D-сцены позволяют изучать архитектуру и объекты прямо в браузере. Я создаю WebGL-решения для презентации недвижимости, архитектурных проектов и визуальных концепций, где пользователь свободно перемещается по пространству и взаимодействует с окружением."},
-    "projects": {"en": "Projects", "ru": "Проекты"},
-    "i3d_title": {"en": "Interactive 3D & WebGL — Viktor Karneev", "ru": "Интерактивное 3D и WebGL — Виктор Карнеев"},
     "i3d_desc": {
-        "en": "Interactive WebGL presentations for real estate and architecture: floor and block selectors, virtual walks, villa and apartment presentations.",
-        "ru": "Интерактивные WebGL-презентации для недвижимости и архитектуры: выбор этажей и блоков, виртуальные прогулки, презентации вилл и апартаментов."},
+        "en": "Interactive 3D for real estate developers: sales catalogs, 3D maps, apartment plans and virtual walks that work right in the browser.",
+        "ru": "Интерактивное 3D для застройщиков: каталоги продаж, 3D-карты, планировки квартир и виртуальные прогулки, которые работают прямо в браузере."},
     "vp_intro": {
         "en": "3D visualizations and product modeling, compositing, promotional imagery and presentation graphics. I combine 3ds Max, Photoshop and other tools, adapting the workflow to each task.",
         "ru": "3D-визуализации и предметное моделирование, композитинг, рекламные изображения и графика для презентаций. Сочетаю 3ds Max, Photoshop и другие инструменты, подбирая процесс под каждую задачу."},
@@ -107,15 +102,7 @@ TOOLS = [
       "ru": "Генеративные нейросети для разработки визуальных концепций, ускорения работы и доработки изображений."}),
 ]
 
-# Featured live embed on the Interactive 3D page (it has its own "view in 3D" button)
-FEATURED = {
-    "src": "https://xrplace.io/apartment/index.html",
-    "title": {"en": "Apartment explorer", "ru": "Интерактивная квартира"},
-    "desc": {"en": "A live WebGL apartment presentation — rotate, zoom and walk through the space.",
-             "ru": "Живая WebGL-презентация квартиры: вращайте, приближайте и осматривайте планировку."},
-}
-
-VIDEOS = [  # (youtube id, title)
+VIDEOS = [  # (youtube id, title): the home page shows three of them at random
     ("ua0N4ZhShAU", {"en": "Cottage settlement in Batumi", "ru": "Коттеджный посёлок в Батуми"}),
     ("XvK-BvnKjiM", {"en": "Apartment presentation with a floor selector for a project in Bali",
                      "ru": "Презентация апартаментов с выбором этажа для проекта на Бали"}),
@@ -159,7 +146,7 @@ PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
       "ru": "Концепт-изображения, созданные генеративным ИИ и доработанные в Photoshop."}, [19, 20]),
 ]
 
-# --- New Interactive 3D page (test): projects grouped by product type -------------------------
+# --- Interactive 3D page: projects grouped by product type -----------------------------------
 # Each case: poster image, title, description, tag; "video" is a YouTube id, "live" is a scene URL.
 # "variants" adds numbered layout buttons under the live scene (values for ?unit= in the scene URL).
 XR = "https://xrplace.io"
@@ -415,27 +402,6 @@ def home(lang):
     return page(lang, "/", T["home_title"][lang], T["home_desc"][lang], body)
 
 
-def interactive(lang):
-    f = FEATURED
-    vids = "".join(video(vid, title, lang) for vid, title in VIDEOS)
-    body = f"""<div class="wrap">
-<header class="page-head">
-  <p class="eyebrow">{T["portfolio"][lang]}</p>
-  <h1>{T["nav_i3d"][lang]}</h1>
-  <p>{T["i3d_intro"][lang]}</p>
-</header>
-<section class="featured">
-  <div class="media"><iframe src="{e(f["src"])}" title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>
-  <h3>{e(f["title"][lang])}</h3><p class="sub" style="margin:0">{e(f["desc"][lang])}</p>
-</section>
-<section>
-  <h2>{T["projects"][lang]}</h2>
-  <div class="grid2">{vids}</div>
-</section>
-</div>"""
-    return page(lang, "/interactive_3d/", T["i3d_title"][lang], T["i3d_desc"][lang], body, "/assets/img/video/KpIFWx_GQXo.webp")
-
-
 FS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
            'stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>')
 
@@ -469,8 +435,8 @@ def case_card(c, lang):
             f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3><p>{e(c["desc"][lang])}</p>{swap}</div></article>')
 
 
-def interactive_v2(lang):
-    """Test version of the Interactive 3D page: projects grouped by product type."""
+def interactive(lang):
+    """The Interactive 3D page: projects grouped by product type."""
     sections = ""
     for sec in V2_SECTIONS:
         f = sec.get("featured")
@@ -499,8 +465,7 @@ def interactive_v2(lang):
 </header>
 {sections}
 </div>"""
-    return page(lang, "/interactive_3d_v2/", V2["title"][lang], T["i3d_desc"][lang], body,
-                "/assets/img/scenes/union-tower.webp", noindex=True, nav_path="/interactive_3d/")
+    return page(lang, "/interactive_3d/", V2["title"][lang], T["i3d_desc"][lang], body, "/assets/img/scenes/union-tower.webp")
 
 
 def visual(lang):
@@ -556,7 +521,12 @@ BUILDERS = {"/": home, "/interactive_3d/": interactive, "/visual_production/": v
 for lang in LANGS:
     for path, build in BUILDERS.items():
         write((PREFIX[lang] + path).lstrip("/") + "index.html", build(lang))
-    write((PREFIX[lang] + "/interactive_3d_v2/").lstrip("/") + "index.html", interactive_v2(lang))  # test page, not in menu or sitemap
+    # the old test address of the Interactive 3D page now leads to the real one
+    target = PREFIX[lang] + "/interactive_3d/"
+    write((PREFIX[lang] + "/interactive_3d_v2/").lstrip("/") + "index.html",
+          f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Redirecting…</title>'
+          f'<link rel="canonical" href="{SITE}{target}"><meta name="robots" content="noindex">'
+          f'<meta http-equiv="refresh" content="0; url={target}"></head><body><a href="{target}">{target}</a></body></html>\n')
 write("404.html", notfound())
 
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

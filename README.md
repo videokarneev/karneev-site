@@ -18,7 +18,7 @@
 
 ## Как поменять контент
 
-1. Отредактируйте данные в `tools/build.py` (тексты, контакты, `VIDEOS`, `PROJECTS`). У каждого текста две версии: `"en"` и `"ru"`.
+1. Отредактируйте данные в `tools/build.py` (тексты, контакты, `V2_SECTIONS` — проекты страницы Interactive 3D, `VIDEOS` — видео для главной, `PROJECTS` — Visual Production). У каждого текста две версии: `"en"` и `"ru"`.
 2. Новые картинки положите в `assets/img/...` (WebP) и при необходимости добавьте размеры в `tools/meta.json`.
 3. Запустите `python3 tools/build.py`, и HTML-страницы пересоберутся.
 4. Проверьте локально: `python3 -m http.server`, затем откройте http://localhost:8000.
