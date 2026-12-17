@@ -61,18 +61,31 @@ document.querySelectorAll('.stage').forEach(stage => {
     f.allow = 'autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope';
     f.allowFullscreen = true;
     media.appendChild(f);
+    fit();
   }
+  // Some scenes draw their content at a fixed pixel size and do not adapt to a small frame.
+  // data-fit="WxH" is the smallest window such a scene needs: when the frame is smaller,
+  // the scene is rendered at that size and scaled down to the frame.
+  function fit() {
+    const f = media.querySelector('iframe');
+    if (!f) return;
+    if (!d.fit || !stage.classList.contains('is-live')) { f.style.cssText = ''; return; }
+    const [mw, mh] = d.fit.split('x').map(Number), w = media.clientWidth, h = media.clientHeight;
+    const k = Math.min(w / mw, h / mh, 1);
+    f.style.cssText = 'inset:auto;left:0;top:0;width:' + (w / k) + 'px;height:' + (h / k) + 'px;transform:scale(' + k + ');transform-origin:0 0';
+  }
+  if (d.fit && window.ResizeObserver) new ResizeObserver(fit).observe(media);
   function showLive() {
+    stage.classList.add('is-live');
     frame(liveUrl);
     bar.hidden = false;
-    stage.classList.add('is-live');
     if (swap) swap.textContent = swap.dataset.video;
   }
   function showVideo() {
     if (isFs()) toggleFs();
+    stage.classList.remove('is-live');
     frame(d.video);
     bar.hidden = true;
-    stage.classList.remove('is-live');
     if (swap) swap.textContent = swap.dataset.live;
   }
   const poster = media.querySelector('.play');

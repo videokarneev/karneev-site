@@ -191,6 +191,9 @@ V2_SECTIONS = [
           "live": "https://www.xrplace.io/scenes/okto/arthouse/final/index.html?unit=001a",
           # one apartment per layout type (the 48 apartments of blocks A and B use 11 different layouts)
           "variants": ["001a", "003b", "004b", "005b", "009b", "002a", "008a", "009a", "006a", "020a", "023a"],
+          # the scene draws a plan of a fixed size (up to 308x432 px with its button) whatever the frame is,
+          # so it is rendered in a window of at least this size and scaled down to the frame
+          "fit": "430x540",
           "id": "okto", "title": {"en": "OKTO Art House — 11 apartment layouts", "ru": "OKTO Art House — 11 планировок"},
           "desc": {"en": "An interactive 3D widget on the developer’s website: 48 apartments in two blocks, 11 layout types.",
                    "ru": "Интерактивный 3D-виджет на сайте застройщика: 48 квартир в двух блоках, 11 типов планировок."}},
@@ -416,6 +419,8 @@ def case_card(c, lang, compact=False):
         data += f' data-live="{e(c["live"])}"'
     if c.get("variants"):
         data += ' data-variants="' + ",".join(c["variants"]) + '"'
+    if c.get("fit"):
+        data += f' data-fit="{c["fit"]}"'
     has_video = bool(c.get("video"))
     swap = ""
     if has_video and c.get("live"):
