@@ -2,58 +2,66 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Виктор Карнеев — резюме</title>
+<title>Виктор Карнеев — резюме, технический 3D-художник</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+/* Russian version of Viktor-Karneev-CV-EN.pdf (Technical 3D Artist). Edit the text below and run: node tools/cv/make-pdf.js */
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{font:400 7.3pt/1.33 "Montserrat",sans-serif;color:#163853;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.page{width:210mm;height:297mm;display:grid;grid-template-columns:41.8% 1fr;overflow:hidden}
-.left{background:#f5f5f5;padding:16mm 8mm 0 15mm}
-.right{padding:10mm 12mm 0 3mm}
-h1{font-size:27pt;line-height:.98;margin:0 0 1.5mm;font-weight:700;letter-spacing:.01em}
-.titles{font-size:9pt;line-height:1.2;letter-spacing:.02em;margin:0 0 11mm}
-h2{font-size:15pt;font-weight:700;margin:0 0 3mm;padding-bottom:.6mm;border-bottom:.9pt solid #163853;letter-spacing:.01em}
-.left h2{font-size:15pt;margin-top:8mm;padding-bottom:1.4mm;margin-bottom:3.6mm;margin-right:6mm}
+body{font:400 7.15pt/1.32 "Montserrat",sans-serif;color:#163853;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:#2f9fd0;text-decoration:none}
+.page{width:210mm;height:297mm;display:grid;grid-template-columns:37.6% 1fr;overflow:hidden}
+.left{background:#f5f5f5;padding:15.5mm 7mm 0 13.2mm}
+.right{padding:11mm 9.5mm 0 6mm}
+h1{font-size:27pt;line-height:.98;margin:0 0 2.2mm;font-weight:700;letter-spacing:.01em}
+.titles{font-size:8.8pt;line-height:1.22;letter-spacing:.02em;margin:0 0 10mm}
+h2{font-size:13.6pt;font-weight:700;margin:0 0 2.2mm;padding-bottom:.7mm;border-bottom:1pt solid #163853;letter-spacing:.01em}
+.left h2{font-size:14pt;margin-top:7.5mm;padding-bottom:1.4mm;margin-bottom:3.8mm}
 .left h2:first-of-type{margin-top:0}
-.contacts{list-style:none;margin:0;padding:0;font-size:9pt}
-.contacts li{display:flex;align-items:center;gap:3.4mm;margin-bottom:2.6mm}
-.contacts svg{width:4.4mm;height:4.4mm;flex:none;fill:#163853}
-.contacts a{color:#4db4e8}
-.tools{margin:0 0 0 2mm;padding:0;list-style:none;font-size:9.4pt;line-height:1.5}
-.edu{margin:0 0 0 2mm;font-size:9.2pt;line-height:1.42}
-.edu b{display:block;font-size:9pt;margin-bottom:.6mm}
-.edu p{margin:0 0 2.8mm}
-.langs{margin:0 0 0 2mm;font-size:9.2pt;line-height:1.5}
+.contacts{list-style:none;margin:0;padding:0;font-size:8.3pt}
+.contacts li{display:flex;align-items:center;gap:3.2mm;margin-bottom:2.3mm}
+.contacts svg{width:4mm;height:4mm;flex:none;fill:#163853}
+.tools{margin:0;padding:0;list-style:none;font-size:8.6pt;line-height:1.5}
+.edu{font-size:8.5pt;line-height:1.42}
+.edu b{display:block;font-size:8.3pt;margin-bottom:.5mm}
+.edu p{margin:0 0 3mm}
+.langs{font-size:8.6pt;line-height:1.5}
 .langs p{margin:0}
-.right h2{margin-top:3.8mm}
+.right h2{margin-top:4mm}
 .right h2:first-child{margin-top:0}
-.profile{margin:0;font-size:7.5pt;line-height:1.38}
-.strengths{display:grid;grid-template-columns:1.3fr 1.25fr 1fr;gap:2mm 3mm;font-weight:700;font-size:6.6pt;line-height:1.12;text-transform:uppercase;margin:0 0 0 .6mm}
-.job{margin:0 0 0 .6mm}
-.job h3{font-size:12pt;font-weight:700;margin:0;display:flex;gap:3.4mm;align-items:baseline}
-.job h3 i{font-weight:400;color:#1a9aa8;font-size:11.6pt}
-.job .about{font-style:italic;margin:.3mm 0 0}
-.trusted{text-align:center;font-size:4.6pt;letter-spacing:.24em;color:#555;margin:1.8mm 0 .6mm}
-.clients{display:block;width:100%;height:auto;margin:0 0 1.6mm}
-.job .role{font-weight:700;margin:2.4mm 0 0}
-.job ul{margin:.3mm 0 0;padding-left:5.2mm}
-.job li{margin:0}
-.job + .job{margin-top:3.4mm}
+.profile{margin:0}
+.skills p{margin:0 0 1.1mm}
+.skills p:last-child{margin-bottom:0}
+.job h3{font-size:10.8pt;font-weight:700;margin:0;display:flex;gap:3mm;align-items:baseline}
+.job h3 i{font-weight:400;color:#1a9aa8;font-size:10.4pt}
+.job .about{font-style:italic;margin:.2mm 0 0}
+.job .about a{font-style:normal}
+.trusted{text-align:center;font-size:4.4pt;letter-spacing:.24em;color:#555;margin:1.2mm 0 .4mm}
+.clients{display:block;width:100%;height:auto;margin:0 0 1mm}
+.job .role{font-weight:700;margin:1.6mm 0 0}
+.job .about + .role{margin-top:1.6mm}
+.job ul{margin:.4mm 0 0;padding-left:4.6mm}
+.job li{margin:0 0 .5mm}
+.job + .job{margin-top:2.8mm}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm 4mm}
+.projects b{display:block}
+.all{margin:2mm 0 0}
 </style>
 </head>
 <body>
 <div class="page">
   <aside class="left">
     <h1>ВИКТОР<br>КАРНЕЕВ</h1>
-    <p class="titles">Дизайнер интерактивных продуктов<br>Технический 3D-дизайнер<br>3D-MVP для веба</p>
+    <p class="titles">Технический 3D-художник<br>Дизайнер интерактивного 3D<br>WebGL, 3D в реальном времени</p>
 
     <h2>КОНТАКТЫ</h2>
     <ul class="contacts">
-      <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.600 15.600 0 00-1.400-3.600A8 8 0 0118.900 8zM12 4c.800 1.200 1.500 2.500 1.900 4h-3.800c.400-1.500 1.100-2.800 1.900-4zM4.300 14a8.200 8.200 0 010-4h3.300a16.500 16.500 0 000 4H4.300zm.800 2h2.900c.300 1.300.800 2.500 1.400 3.600A8 8 0 015.100 16zM8 8H5.100a8 8 0 014.300-3.600C8.800 5.500 8.300 6.700 8 8zm4 12c-.800-1.200-1.500-2.500-1.900-4h3.800c-.400 1.500-1.100 2.800-1.900 4zm2.300-6H9.700a14.700 14.700 0 010-4h4.600a14.700 14.700 0 010 4zm.300 5.600c.600-1.100 1.100-2.300 1.400-3.600h2.900a8 8 0 01-4.300 3.600zM16.400 14a16.500 16.500 0 000-4h3.300a8.200 8.200 0 010 4h-3.300z"/></svg><span>портфолио: <a href="https://karneev.org/ru/">www.karneev.org</a></span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M21.990 8c0-.720-.370-1.350-.940-1.700L12 1 2.950 6.300C2.380 6.650 2 7.280 2 8v10c0 1.100.900 2 2 2h16c1.100 0 2-.900 2-2l-.010-10zM12 13L3.740 7.840 12 3l8.260 4.840L12 13z"/></svg><span>karneev.contact@gmail.com</span></li>
-      <li><svg viewBox="0 0 24 24"><path d="M12 2C8.130 2 5 5.130 5 9c0 5.250 7 13 7 13s7-7.750 7-13c0-3.870-3.130-7-7-7zm0 9.500a2.500 2.500 0 010-5 2.500 2.500 0 010 5z"/></svg><span>Батуми, Грузия</span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.6 15.6 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 010-4h3.3a16.5 16.5 0 000 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 015.1 16zM8 8H5.1a8 8 0 014.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 01-4.3 3.6zM16.4 14a16.5 16.5 0 000-4h3.3a8.2 8.2 0 010 4h-3.3z"/></svg><span>портфолио: <a href="https://karneev.org/ru/">www.karneev.org</a></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M21.99 8c0-.72-.37-1.35-.94-1.7L12 1 2.95 6.3C2.38 6.65 2 7.28 2 8v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2l-.01-10zM12 13L3.74 7.84 12 3l8.26 4.84L12 13z"/></svg><a href="mailto:karneev.contact@gmail.com">karneev.contact@gmail.com</a></li>
+      <li><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg><span>LinkedIn: <a href="https://www.linkedin.com/in/viktor-karneev-610a873a8/">Viktor Karneev</a></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg><span>Telegram: <a href="https://t.me/Karneev88">@Karneev88</a></span></li>
+      <li><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg><span>Армения · удалённо</span></li>
     </ul>
 
     <h2>ИНСТРУМЕНТЫ</h2>
@@ -61,9 +69,9 @@ h2{font-size:15pt;font-weight:700;margin:0 0 3mm;padding-bottom:.6mm;border-bott
       <li>3ds Max / Corona Renderer</li>
       <li>WebGL / glTF / GLB workflow</li>
       <li>Three.js / React</li>
+      <li>AutoCAD / Компас-3D</li>
       <li>Photoshop / Lightroom</li>
       <li>CorelDRAW</li>
-      <li>AutoCAD / Компас-3D</li>
       <li>Premiere / After Effects</li>
       <li>Генеративные нейросети</li>
     </ul>
@@ -71,66 +79,77 @@ h2{font-size:15pt;font-weight:700;margin:0 0 3mm;padding-bottom:.6mm;border-bott
     <h2>ОБРАЗОВАНИЕ</h2>
     <div class="edu">
       <b>2009 – 2014</b>
-      <p>Тульский государственный университет<br>Специалист, графический дизайн</p>
+      <p>Тульский государственный университет<br>Специалист,<br>графический дизайн</p>
       <b>2004 – 2009</b>
-      <p>Тульский государственный университет<br>Специалист, машиностроение</p>
+      <p>Тульский государственный университет<br>Специалист,<br>машиностроение<br>(ракетостроение)</p>
     </div>
 
     <h2>ЯЗЫКИ</h2>
     <div class="langs">
       <p><b>Русский</b> — родной</p>
-      <p><b>Английский</b> — профессиональный рабочий уровень</p>
+      <p><b>Английский</b> — B1</p>
     </div>
   </aside>
 
   <main class="right">
     <h2>О СЕБЕ</h2>
-    <p class="profile">Дизайнер интерактивных продуктов и технический 3D-специалист с опытом в графическом дизайне, инженерии и 3D-визуализации в реальном времени. Создаю пользовательские MVP для интерактивных веб-продуктов: инструменты визуализации недвижимости, виртуальные туры и 3D-сервисы в браузере. В работе сочетаю визуальный дизайн, продумывание пользовательских сценариев, учёт технических ограничений и тесное взаимодействие с разработчиками, чтобы превращать сложную пространственную информацию в понятные и удобные цифровые продукты.</p>
+    <p class="profile">Технический 3D-художник и сооснователь XR Place — проптех-стартапа, который делает интерактивные 3D-презентации недвижимости для браузера. Запустил 5 браузерных MVP для застройщиков и веду весь путь от референсов и чертежей до оптимизированной glTF-сцены, работающей внутри React-приложения. Два образования — инженерное и в графическом дизайне, более 15 лет в визуальном продакшене.</p>
 
     <h2>КЛЮЧЕВЫЕ НАВЫКИ</h2>
-    <div class="strengths">
-      <span>Интерактивные<br>веб-MVP</span><span>3D-визуализация<br>в реальном времени</span><span>Прототипирование<br>продуктов</span>
-      <span>Пространственный UX,<br>логика навигации</span><span>Визуальный дизайн<br>и презентация</span><span>Оптимизация<br>WebGL-сцен</span>
+    <div class="skills">
+      <p><b>3D в реальном времени для веба:</b> низкополигональное моделирование, ретопология, запекание текстур, экспорт в glTF / GLB, оптимизация сцен для браузеров и мобильных устройств, бюджеты производительности (число мешей, draw calls)</p>
+      <p><b>Техническое моделирование:</b> точные модели зданий и реальных объектов по референсам, чертежам и реальным размерам; high-poly и low-poly, чистая топология</p>
+      <p><b>Интерактивные продукты:</b> пространственный UX и логика навигации, выбор этажей и блоков, виртуальные туры, прототипирование MVP вместе с фронтенд-разработчиками</p>
+      <p><b>Визуализация:</b> фотореалистичный рендеринг, композитинг 3D в фотографию, постобработка изображений</p>
     </div>
 
     <h2>ОПЫТ РАБОТЫ</h2>
     <div class="job">
       <h3>XR Place <i>2023 — настоящее время</i></h3>
-      <p class="about">XR Place — проптех-стартап, который создаёт интерактивную 3D-визуализацию в реальном времени для застройщиков. Я отвечаю за проектирование и производство пользовательских MVP, которые помогают клиентам изучать квартиры, виллы, мастер-планы и окружение прямо в браузере.</p>
+      <p class="about">Проптех-стартап: интерактивная 3D-визуализация квартир, вилл и мастер-планов в реальном времени для застройщиков, прямо в браузере. <a href="https://xrplace.io/">xrplace.io</a></p>
       <p class="trusted">НАМ ДОВЕРЯЮТ:</p>
       <img class="clients" src="clients.png" alt="OKTO, HIDE, APART, Clubhouse, Esteco, Art Boutique hotel">
-      <p class="role">Сооснователь / Дизайнер интерактивных продуктов / Технический 3D-дизайнер</p>
+      <p class="role">Сооснователь / Технический 3D-художник / Дизайнер интерактивных продуктов</p>
       <ul>
-        <li>Запуск продуктов: стал сооснователем стартапа и запустил 5 интерактивных браузерных MVP (квартиры, мастер-планы, виртуальные туры), дав застройщикам мощный инструмент для ускорения B2B-продаж.</li>
-        <li>Производительность и оптимизация: выстроил оптимизированный пайплайн переноса 3D-ассетов в WebGL. Нашёл баланс между качеством картинки и жёсткими ограничениями веба: сложные архитектурные сцены загружаются за несколько секунд и стабильно работают на мобильных устройствах.</li>
-        <li>Пространственный UX и вовлечение: спроектировал интуитивную навигацию и интерактивные сценарии, с которыми покупатели сами комфортно изучают сложные архитектурные пространства прямо в браузере.</li>
-        <li>Кросс-функциональная работа: вместе с фронтенд-разработчиками интегрировал 3D-сцены в приложения на React и TypeScript, связывая через Three.js визуальные ассеты с поведением интерфейса и логикой навигации.</li>
+        <li>Запустил 5 интерактивных браузерных MVP (планировки квартир, мастер-планы, виртуальные туры) для застройщиков, среди которых OKTO, HIDE, APART, Clubhouse, Esteco и Art Boutique Hotel.</li>
+        <li>Выстроил пайплайн переноса 3D-ассетов в WebGL: низкополигональное моделирование сразу под сцену, запекание текстур и экспорт в glTF / GLB. Типичная сцена открывается за 3–5 секунд и работает на мобильных устройствах.</li>
+        <li>Держу сцены лёгкими: обычно 100–200 тысяч полигонов, максимум 500 тысяч; демо-сцена весит около 10 МБ. Слежу за числом мешей и draw calls.</li>
+        <li>Моделирую здания, интерьеры и окружение по референсам и чертежам.</li>
+        <li>Спроектировал пространственный UX и навигацию (выбор этажей и блоков, прогулки по сцене), чтобы покупатель изучал объект самостоятельно.</li>
+        <li>Вместе с фронтенд-разработчиками интегрирую сцены в приложения на React и TypeScript через Three.js, связывая 3D-ассеты с поведением интерфейса.</li>
       </ul>
     </div>
 
     <div class="job">
       <h3>«Строй-Комфорт» <i>2017 — 2022</i></h3>
       <p class="about">Строительная компания, специализирующаяся на каркасных жилых домах.</p>
-      <p class="role">Графический дизайнер: визуальный продакшен и маркетинговые материалы для объектов недвижимости</p>
+      <p class="role">Графический дизайнер и видеограф</p>
       <ul>
-        <li>фото- и видеосъёмка объектов недвижимости</li>
-        <li>подготовка визуального контента для сайта застройщика</li>
-        <li>создание графических материалов для маркетинга и презентаций</li>
-        <li>взаимодействие с отделом продаж</li>
+        <li>Делал рендеры, фото, видео и графические материалы для сайта компании, рекламы и презентаций для продаж.</li>
+        <li>Наладил регулярное производство видео для YouTube-канала компании.</li>
+        <li>Готовил презентационные материалы вместе с отделом продаж.</li>
       </ul>
     </div>
 
     <div class="job">
       <h3>Интернет-институт ТулГУ <i>2008 — 2017</i></h3>
-      <p class="about">Подразделение Тульского государственного университета, которое занимается онлайн-обучением и цифровыми образовательными программами.</p>
-      <p class="role">Графический дизайнер: визуальные и мультимедийные материалы для образовательных программ института</p>
+      <p class="about">Подразделение онлайн-обучения Тульского государственного университета.</p>
+      <p class="role">Графический и мультимедийный дизайнер</p>
       <ul>
-        <li>создание графических материалов для учебных курсов</li>
-        <li>разработка интерактивных лабораторных материалов</li>
-        <li>подготовка визуального контента для мероприятий института</li>
-        <li>работа с фото- и видеоматериалами</li>
+        <li>Создавал графику для курсов, интерактивные лабораторные материалы, видеопрезентации и оформление мероприятий для программ онлайн-образования.</li>
       </ul>
     </div>
+
+    <h2>ИЗБРАННЫЕ ПРОЕКТЫ</h2>
+    <div class="projects">
+      <div><b>Интерактивная квартира</b>Живая WebGL-сцена: вращайте, приближайте, осматривайте. <a href="https://xrplace.io/apartment/index.html">Открыть сцену</a></div>
+      <div><b>Сайт застройщика OKTO</b>Интерактивный 3D-виджет, встроенный в сайт застройщика</div>
+      <div><b>Жилой проект на Бали</b>Презентация апартаментов с выбором этажа</div>
+      <div><b>Коттеджный посёлок в Батуми</b>Интерактивная презентация всего посёлка</div>
+      <div><b>Модель здания</b>Презентация с выбором блока</div>
+      <div><b>Виртуальные прогулки</b>Городской двор, городской квартал, художественная выставка</div>
+    </div>
+    <p class="all">Все проекты: <a href="https://karneev.org/ru/interactive_3d/">karneev.org/ru/interactive_3d</a></p>
   </main>
 </div>
 </body>
