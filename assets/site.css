@@ -119,6 +119,7 @@ h3{font-size:19px;margin:0 0 6px}
 
 /* ---- Interactive 3D: projects grouped by product type ---- */
 .kind{padding:48px 0;border-top:1px solid var(--line)}
+.kind,.case,.embed{scroll-margin-top:84px}  /* links like /interactive_3d/#okto stop below the fixed header */
 .kind .sub{margin-bottom:28px}
 .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px;font-weight:600}
 .embed{margin-bottom:36px}

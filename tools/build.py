@@ -133,6 +133,7 @@ PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
 
 # --- Interactive 3D page: projects grouped by product type -----------------------------------
 # Each case: poster image, title, description, tag; "video" is a YouTube id, "live" is a scene URL.
+# "id" is the address of the project on the page: karneev.org/interactive_3d/#union-tower (the CVs link to these).
 # "variants" adds numbered layout buttons under the live scene (values for ?unit= in the scene URL).
 XR = "https://xrplace.io"
 V2 = {
@@ -151,37 +152,37 @@ V2 = {
 V2_APARTMENT = {
     "src": XR + "/apartment/index.html",
     "poster": "scenes/apartment",  # used when the project is shown as a card on the home page
-    "title": {"en": "Interactive apartment", "ru": "Интерактивная квартира"},
+    "id": "apartment", "title": {"en": "Interactive apartment", "ru": "Интерактивная квартира"},
     "desc": {"en": "A WebGL apartment presentation: rotate, zoom and walk through the space.",
              "ru": "WebGL-презентация квартиры: вращайте, приближайте и осматривайте планировку."},
 }
 V2_SECTIONS = [
-    {"title": {"en": "Sales catalogs", "ru": "Каталоги продаж"},
+    {"id": "catalogs", "title": {"en": "Sales catalogs", "ru": "Каталоги продаж"},
      "sub": {"en": "The whole building on one screen: facade, floors, apartments, table and map, with filters by rooms, area, price and floor.",
              "ru": "Весь дом на одном экране: фасад, этажи, квартиры, таблица и карта, с фильтрами по комнатам, площади, цене и этажу."},
      "featured": {
          "src": XR + "/catalog/union-tower/",
          "crop": True,  # the app draws a light frame around the scene; cut it off (see .media.crop in site.css)
          "heavy": "scenes/union-tower",  # ~40 MB: loads at once on computers, on phones only after a tap on this poster
-         "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
+         "id": "union-tower", "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
          "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
                   "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
      "cases": []},
-    {"title": {"en": "3D maps", "ru": "3D-карты"},
+    {"id": "maps", "title": {"en": "3D maps", "ru": "3D-карты"},
      "sub": {"en": "The project on a real map. Every object is placed by exact geographic coordinates, and routes to points of interest are built in, with distance and travel time. Day and night modes.",
              "ru": "Проект на настоящей карте. Каждый объект ставится по точным географическим координатам, а до точек интереса прокладываются маршруты с расстоянием и временем в пути. Дневной и ночной режим."},
      "cases": [
          {"poster": "scenes/kura-kura-bali", "tag": "case", "live": "https://www.xrplace.io/scenes/island-bali/",
-          "title": {"en": "Kura Kura Bali — 3D map for selling land plots", "ru": "Kura Kura Bali — 3D-карта для продажи участков"},
+          "id": "kura-kura-bali", "title": {"en": "Kura Kura Bali — 3D map for selling land plots", "ru": "Kura Kura Bali — 3D-карта для продажи участков"},
           "desc": {"en": "An island map with districts, points of interest and routes with distance and travel time.",
                    "ru": "Карта острова с районами, точками интереса и маршрутами с расстоянием и временем в пути."}},
          {"poster": "scenes/prime-industrial-city", "tag": "case",
           "live": "https://www.xrplace.io/scenes/prime-industrial-city/demo-1/#/3dmap",
-          "title": {"en": "Prime Industrial City — 3D map, Riyadh", "ru": "Prime Industrial City — 3D-карта, Эр-Рияд"},
+          "id": "prime-industrial-city", "title": {"en": "Prime Industrial City — 3D map, Riyadh", "ru": "Prime Industrial City — 3D-карта, Эр-Рияд"},
           "desc": {"en": "Routes from the site to the airport, the city centre and the dry port, with a night mode.",
                    "ru": "Маршруты от площадки до аэропорта, центра города и сухого порта, с ночным режимом."}},
      ]},
-    {"title": {"en": "Apartment plans", "ru": "Планировки квартир"},
+    {"id": "plans", "title": {"en": "Apartment plans", "ru": "Планировки квартир"},
      "sub": {"en": "Every unit as a furnished top-down plan that opens in 3D with one button. Embedded into the developer’s website.",
              "ru": "Каждая квартира — меблированный план сверху, который одной кнопкой открывается в 3D. Встраивается в сайт застройщика."},
      "featured": V2_APARTMENT,
@@ -190,40 +191,40 @@ V2_SECTIONS = [
           "live": "https://www.xrplace.io/scenes/okto/arthouse/final/index.html?unit=001a",
           # one apartment per layout type (the 48 apartments of blocks A and B use 11 different layouts)
           "variants": ["001a", "003b", "004b", "005b", "009b", "002a", "008a", "009a", "006a", "020a", "023a"],
-          "title": {"en": "OKTO Art House — 11 apartment layouts", "ru": "OKTO Art House — 11 планировок"},
+          "id": "okto", "title": {"en": "OKTO Art House — 11 apartment layouts", "ru": "OKTO Art House — 11 планировок"},
           "desc": {"en": "An interactive 3D widget on the developer’s website: 48 apartments in two blocks, 11 layout types.",
                    "ru": "Интерактивный 3D-виджет на сайте застройщика: 48 квартир в двух блоках, 11 типов планировок."}},
          {"poster": "video/XvK-BvnKjiM", "tag": "case", "video": "XvK-BvnKjiM",
           "live": XR + "/scenes/artboutique/interactive_catalog/index.html",
-          "title": {"en": "Art Boutique, Bali — apartment selector", "ru": "Art Boutique, Бали — выборщик апартаментов"},
+          "id": "art-boutique", "title": {"en": "Art Boutique, Bali — apartment selector", "ru": "Art Boutique, Бали — выборщик апартаментов"},
           "desc": {"en": "Apartment presentation with a floor selector for a project in Bali.",
                    "ru": "Презентация апартаментов с выбором этажа для проекта на Бали."}},
      ]},
-    {"title": {"en": "Virtual walks", "ru": "Виртуальные прогулки"},
+    {"id": "walks", "title": {"en": "Virtual walks", "ru": "Виртуальные прогулки"},
      "sub": {"en": "Real-time scenes where the buyer walks through the territory, the building or the interior on their own.",
              "ru": "Сцены в реальном времени, где покупатель сам проходит по территории, зданию или интерьеру."},
      "cases": [
          {"poster": "video/vbfhEeqHtXk", "tag": "case", "video": "vbfhEeqHtXk", "live": XR + "/apart/alphecca/03/index.html",
-          "title": {"en": "Alphecca Batumi — building model with a block selector", "ru": "Alphecca Batumi — модель здания с выбором блока"},
+          "id": "alphecca", "title": {"en": "Alphecca Batumi — building model with a block selector", "ru": "Alphecca Batumi — модель здания с выбором блока"},
           "desc": {"en": "A 3D model of the tower with a selector of blocks.",
                    "ru": "3D-модель башни с выбором блоков."}},
          {"poster": "video/jXBJfqteqWw", "tag": "case", "video": "jXBJfqteqWw", "live": XR + "/museumcode/patagonia01/index.html",
-          "title": {"en": "Museum Code — virtual exhibition", "ru": "«Код музея» — виртуальная выставка"},
+          "id": "museum", "title": {"en": "Museum Code — virtual exhibition", "ru": "«Код музея» — виртуальная выставка"},
           "desc": {"en": "A virtual hall for an exhibition of visual art.", "ru": "Виртуальный зал для выставки визуального искусства."}},
          {"poster": "video/UzruWbagsUo", "tag": "demo", "video": "UzruWbagsUo", "live": XR + "/yard/demo/index.html",
-          "title": {"en": "A walk through a city courtyard", "ru": "Прогулка по городскому двору"},
+          "id": "courtyard", "title": {"en": "A walk through a city courtyard", "ru": "Прогулка по городскому двору"},
           "desc": {"en": "A courtyard of a residential complex that can be explored on foot.",
                    "ru": "Двор жилого комплекса, по которому можно пройтись."}},
          {"poster": "video/ZhbcZwYEXa8", "tag": "demo", "video": "ZhbcZwYEXa8", "live": XR + "/town/demo/index.html",
-          "title": {"en": "A walk through a city district", "ru": "Прогулка по городскому кварталу"},
+          "id": "district", "title": {"en": "A walk through a city district", "ru": "Прогулка по городскому кварталу"},
           "desc": {"en": "A whole city district in real time.",
                    "ru": "Целый квартал в реальном времени."}},
          {"poster": "video/KpIFWx_GQXo", "tag": "case", "video": "KpIFWx_GQXo", "live": XR + "/villa/skhai/index.html",
-          "title": {"en": "A villa with a finished interior", "ru": "Вилла с готовым интерьером"},
+          "id": "villa", "title": {"en": "A villa with a finished interior", "ru": "Вилла с готовым интерьером"},
           "desc": {"en": "A presentation of a villa from the outside and inside.", "ru": "Презентация виллы снаружи и внутри."}},
          {"poster": "video/ua0N4ZhShAU", "tag": "case", "video": "ua0N4ZhShAU",
           "live": XR + "/scenes/hide/house_full/03/index.html#start",
-          "title": {"en": "Cottage settlement in Batumi", "ru": "Коттеджный посёлок в Батуми"},
+          "id": "cottage-settlement", "title": {"en": "Cottage settlement in Batumi", "ru": "Коттеджный посёлок в Батуми"},
           "desc": {"en": "An interactive presentation of a cottage settlement.", "ru": "Интерактивная презентация коттеджного посёлка."}},
      ]},
 ]
@@ -397,7 +398,7 @@ def all_projects():
     for sec in V2_SECTIONS:
         f = sec.get("featured")
         if f:
-            out.append({"poster": f.get("heavy") or f["poster"], "tag": "demo", "live": f["src"], "title": f["title"],
+            out.append({"id": f["id"], "poster": f.get("heavy") or f["poster"], "tag": "demo", "live": f["src"], "title": f["title"],
                         "desc": f["desc"], "crop": f.get("crop")})
         out += sec["cases"]
     return out
@@ -421,7 +422,7 @@ def case_card(c, lang, compact=False):
         swap = (f'<div class="case-actions"><button class="btn sm primary swap" type="button" data-live="{V2["open"][lang]}" '
                 f'data-video="{V2["watch"][lang]}">{V2["open"][lang]}</button></div>')
     desc = "" if compact else f'<p>{e(c["desc"][lang])}</p>'
-    return (f'<article class="case"><div class="stage"{data}><div class="media{" crop" if c.get("crop") else ""}"><button class="play" type="button" aria-label="{title}" '
+    return (f'<article class="case" id="{c["id"]}"><div class="stage"{data}><div class="media{" crop" if c.get("crop") else ""}"><button class="play" type="button" aria-label="{title}" '
             f'style="background-image:url(/assets/img/{c["poster"]}.webp)"><span class="pbtn{"" if has_video else " dot"}">'
             f'{V2["watch" if has_video else "open"][lang]}</span></button></div>{stage_bar(lang, True)}</div>'
             f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3>{desc}{swap}</div></article>')
@@ -444,10 +445,10 @@ def interactive(lang):
                 stage = (f'<div class="stage is-live" data-title="{title}"><div class="media{crop}"><iframe src="{e(f["src"])}" title="{title}" '
                          f'loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>'
                          f'{stage_bar(lang, False)}</div>')
-            featured = f'<div class="embed">{stage}<h3>{title}</h3><p>{e(f["desc"][lang])}</p></div>'
+            featured = f'<div class="embed" id="{f["id"]}">{stage}<h3>{title}</h3><p>{e(f["desc"][lang])}</p></div>'
         cards = "".join(case_card(c, lang) for c in sec["cases"])
         grid = f'<div class="cases">{cards}</div>' if cards else ""
-        sections += (f'<section class="kind"><h2>{sec["title"][lang]}</h2>'
+        sections += (f'<section class="kind" id="{sec["id"]}"><h2>{sec["title"][lang]}</h2>'
                      f'<p class="sub">{sec["sub"][lang]}</p>{featured}{grid}</section>')
     body = f"""<div class="wrap">
 <header class="page-head">
