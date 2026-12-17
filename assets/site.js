@@ -44,6 +44,11 @@ document.querySelectorAll('.project[data-images]').forEach(p => {
   p.addEventListener('click', () => open(p.dataset.images.split(','), 0, p.dataset.title));
 });
 
+// When the visitor last pressed or released something on this page itself (not inside an embedded scene)
+let lastOwnAction = 0;
+['pointerdown', 'pointerup', 'mousedown', 'touchend', 'keydown'].forEach(n =>
+  document.addEventListener(n, () => { lastOwnAction = Date.now(); }, true));
+
 // Project frames on the Interactive 3D page (.stage): a video or a live 3D scene plays in place,
 // with a full-screen button and, where needed, a block / apartment switcher under the frame.
 document.querySelectorAll('.stage').forEach(stage => {
@@ -64,8 +69,11 @@ document.querySelectorAll('.stage').forEach(stage => {
     fit();
     if (src === liveUrl) hint(f);
   }
-  // A tip over the scene ("swipe to rotate"): appears once the scene is on screen, goes away after a few
-  // seconds or as soon as the visitor touches the scene. It never catches clicks itself.
+  // A tip over the scene ("swipe to rotate"): shown as soon as the scene starts, fades out when the visitor
+  // first acts inside the scene. It never catches clicks itself.
+  // The scene is another site's frame, so its clicks and swipes are invisible to this page. What the page can
+  // see is the browser's "user activation": it switches on when someone presses the mouse (or lifts a finger
+  // after a swipe) inside the frame. Activation caused by this page's own clicks is told apart by time.
   let hinted = false;
   function hint(f) {
     if (!d.hintTouch || hinted) return;
@@ -75,20 +83,29 @@ document.querySelectorAll('.stage').forEach(stage => {
     h.innerHTML = '<svg viewBox="0 0 56 24" aria-hidden="true"><path d="M9 6 3 12l6 6M47 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="12" r="6"/></svg><span></span>';
     h.querySelector('span').textContent = touch ? d.hintTouch : d.hintMouse;
     media.appendChild(h);
-    let timer;
-    const hide = () => { hinted = true; clearTimeout(timer); clearInterval(watch); h.classList.remove('on'); setTimeout(() => h.remove(), 700); };
-    // The scene is another site's frame, so what the visitor does inside it is not visible here.
-    // Two signs are: focus moving into the frame (a tap) and the mouse pointer coming over it.
-    const watch = setInterval(() => { if (document.activeElement === f) hide(); }, 250);
-    f.addEventListener('mouseenter', () => { if (h.classList.contains('on')) { clearTimeout(timer); timer = setTimeout(hide, 1800); } });
-    f.addEventListener('load', () => {
+    const ua = navigator.userActivation;
+    let timer, was = ua ? ua.isActive : false;
+    const hide = () => { hinted = true; clearTimeout(timer); clearInterval(watch); h.classList.remove('on'); setTimeout(() => h.remove(), 1000); };
+    const watch = setInterval(() => {
+      if (!f.isConnected) return hide();
+      if (document.activeElement === f) return hide();           // focus moved into the scene
+      if (!ua) return;
+      const active = ua.isActive, sinceOwn = Date.now() - lastOwnAction;
+      // active with no recent action on this page, or freshly switched on with nothing done here: it came from the scene
+      if (h.classList.contains('on') && active && (sinceOwn > 5300 || (!was && sinceOwn > 400))) return hide();
+      was = active;
+    }, 120);
+    const show = () => {
       const io = new IntersectionObserver(es => {
         if (!es[0].isIntersecting) return;
         io.disconnect();
-        timer = setTimeout(() => { if (hinted) return; h.classList.add('on'); timer = setTimeout(hide, 6000); }, 2500);
-      }, { threshold: 0.6 });
+        if (hinted) return;
+        h.classList.add('on');
+        timer = setTimeout(hide, ua ? 14000 : 6000);  // if nothing is ever touched, do not stay forever
+      }, { threshold: 0.2 });
       io.observe(media);
-    });
+    };
+    f.addEventListener('load', show, { once: true });
   }
   // Some scenes draw their content at a fixed pixel size and do not adapt to a small frame.
   // data-fit="WxH" is the smallest window such a scene needs: when the frame is smaller,
