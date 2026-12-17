@@ -161,7 +161,7 @@ PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
 
 # --- New Interactive 3D page (test): projects grouped by product type -------------------------
 # Each case: poster image, title, description, tag; "video" is a YouTube id, "live" is a scene URL.
-# "units" turns on the block / apartment switcher in the live window (number of units per block).
+# "variants" adds numbered layout buttons under the live scene (values for ?unit= in the scene URL).
 XR = "https://xrplace.io"
 V2 = {
     "intro": {
@@ -216,10 +216,12 @@ V2_SECTIONS = [
      "featured": V2_APARTMENT,
      "cases": [
          {"poster": "video/eJZimO2_xic", "tag": "case", "video": "eJZimO2_xic",
-          "live": "https://www.xrplace.io/scenes/okto/arthouse/final/index.html?unit=001a", "units": {"a": 29, "b": 19},
-          "title": {"en": "OKTO Art House — 48 apartment plans", "ru": "OKTO Art House — 48 планировок"},
-          "desc": {"en": "An interactive 3D widget on the developer’s website: blocks A and B, every unit opens by its number.",
-                   "ru": "Интерактивный 3D-виджет на сайте застройщика: блоки A и B, каждая квартира открывается по номеру."}},
+          "live": "https://www.xrplace.io/scenes/okto/arthouse/final/index.html?unit=001a",
+          # one apartment per layout type (the 48 apartments of blocks A and B use 11 different layouts)
+          "variants": ["001a", "003b", "004b", "005b", "009b", "002a", "008a", "009a", "006a", "020a", "023a"],
+          "title": {"en": "OKTO Art House — 11 apartment layouts", "ru": "OKTO Art House — 11 планировок"},
+          "desc": {"en": "An interactive 3D widget on the developer’s website: 48 apartments in two blocks, 11 layout types.",
+                   "ru": "Интерактивный 3D-виджет на сайте застройщика: 48 квартир в двух блоках, 11 типов планировок."}},
          {"poster": "video/XvK-BvnKjiM", "tag": "case", "video": "XvK-BvnKjiM",
           "live": XR + "/scenes/artboutique/interactive_catalog/index.html",
           "title": {"en": "Art Boutique, Bali — apartment selector", "ru": "Art Boutique, Бали — выборщик апартаментов"},
@@ -441,7 +443,7 @@ FS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="
 
 
 def stage_bar(lang, hidden):
-    """Row under a live scene: the block / apartment switcher (filled by site.js) and the full-screen button."""
+    """Row under a live scene: the layout switcher (filled by site.js) and the full-screen button."""
     return (f'<div class="stage-bar"{" hidden" if hidden else ""}><span class="units"></span>'
             f'<button class="fs-btn" type="button" data-enter="{V2["fs_on"][lang]}" data-exit="{V2["fs_off"][lang]}">'
             f'{FS_ICON}<span>{V2["fs_on"][lang]}</span></button></div>')
@@ -456,8 +458,8 @@ def case_card(c, lang):
         data += f' data-video="https://www.youtube-nocookie.com/embed/{c["video"]}?autoplay=1&amp;rel=0&amp;hl={lang}"'
     if c.get("live"):
         data += f' data-live="{e(c["live"])}"'
-    if c.get("units"):
-        data += ' data-units="' + ",".join(f"{k}:{v}" for k, v in c["units"].items()) + '"'
+    if c.get("variants"):
+        data += ' data-variants="' + ",".join(c["variants"]) + '"'
     has_video = bool(c.get("video"))
     swap = ""
     if has_video and c.get("live"):

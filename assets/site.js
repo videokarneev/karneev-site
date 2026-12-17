@@ -91,24 +91,16 @@ document.querySelectorAll('.stage').forEach(stage => {
   if (poster) poster.addEventListener('click', () => d.video ? showVideo() : showLive());
   if (swap) swap.addEventListener('click', () => stage.classList.contains('is-live') ? showVideo() : showLive());
 
-  // Block / apartment switcher, e.g. data-units="a:29,b:19" with a scene URL ending in ?unit=001a
-  if (d.units) {
-    const blocks = d.units.split(',').map(x => x.split(':'));
-    let block = blocks[0][0], num = 1;
-    const go = () => { liveUrl = d.live.replace(/unit=\w+/, 'unit=' + String(num).padStart(3, '0') + block); frame(liveUrl); };
-    (function render() {
-      const max = +blocks.find(b => b[0] === block)[1];
-      num = Math.min(num, max);
-      unitsEl.innerHTML = '<span>' + (ru ? 'Блок' : 'Block') + '</span>' +
-        blocks.map(b => '<button type="button" data-b="' + b[0] + '" aria-pressed="' + (b[0] === block) + '">' + b[0].toUpperCase() + '</button>').join('') +
-        '<span>' + (ru ? 'Квартира' : 'Unit') + '</span><button type="button" data-step="-1" aria-label="' + (ru ? 'Предыдущая' : 'Previous') + '">‹</button>' +
-        '<select aria-label="' + (ru ? 'Номер квартиры' : 'Unit number') + '">' +
-        Array.from({ length: max }, (_, i) => '<option' + (i + 1 === num ? ' selected' : '') + '>' + (i + 1) + '</option>').join('') +
-        '</select><button type="button" data-step="1" aria-label="' + (ru ? 'Следующая' : 'Next') + '">›</button>';
-      unitsEl.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { block = b.dataset.b; render(); go(); });
-      unitsEl.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { num = (num - 1 + +b.dataset.step + max) % max + 1; render(); go(); });
-      unitsEl.querySelector('select').onchange = ev => { num = +ev.target.value; go(); };
-    })();
+  // Layout switcher: data-variants="001a,003b,..." gives numbered buttons that change ?unit= in the scene URL
+  if (d.variants) {
+    const list = d.variants.split(',');
+    unitsEl.innerHTML = '<span>' + (ru ? 'Планировка' : 'Layout') + '</span>' +
+      list.map((u, i) => '<button type="button" data-u="' + u + '" aria-pressed="' + (i === 0) + '">' + (i + 1) + '</button>').join('');
+    unitsEl.querySelectorAll('button').forEach(b => b.onclick = () => {
+      unitsEl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      liveUrl = d.live.replace(/unit=\w+/, 'unit=' + b.dataset.u);
+      frame(liveUrl);
+    });
   }
 
   // Full screen: the browser's own mode where it exists, otherwise the frame is stretched over the page (iPhone)
