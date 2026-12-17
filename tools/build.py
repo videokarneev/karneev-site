@@ -175,6 +175,8 @@ V2 = {
     "demo": {"en": "Demo", "ru": "Демо"},
     "case": {"en": "Client project", "ru": "Проект для клиента"},
     "live_label": {"en": "Demo — try it right here", "ru": "Демо — попробуйте прямо здесь"},
+    "fs_on": {"en": "Full screen", "ru": "На весь экран"},
+    "fs_off": {"en": "Exit full screen", "ru": "Свернуть"},
     "title": {"en": "Interactive 3D for real estate — Viktor Karneev", "ru": "Интерактивное 3D для недвижимости — Виктор Карнеев"},
 }
 # Live scene embedded right on the page (light, has its own "view in 3D" button)
@@ -188,12 +190,12 @@ V2_SECTIONS = [
     {"title": {"en": "Sales catalogs", "ru": "Каталоги продаж"},
      "sub": {"en": "The whole building on one screen: facade, floors, apartments, table and map, with filters by rooms, area, price and floor.",
              "ru": "Весь дом на одном экране: фасад, этажи, квартиры, таблица и карта, с фильтрами по комнатам, площади, цене и этажу."},
-     "cases": [
-         {"poster": "scenes/union-tower", "tag": "demo", "live": XR + "/catalog/union-tower/",
-          "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
-          "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
-                   "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
-     ]},
+     "featured": {
+         "src": XR + "/catalog/union-tower/",
+         "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
+         "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
+                  "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
+     "cases": []},
     {"title": {"en": "3D maps", "ru": "3D-карты"},
      "sub": {"en": "The project on a real map. Every object is placed by exact geographic coordinates, and routes to points of interest are built in, with distance and travel time. Day and night modes.",
              "ru": "Проект на настоящей карте. Каждый объект ставится по точным географическим координатам, а до точек интереса прокладываются маршруты с расстоянием и временем в пути. Дневной и ночной режим."},
@@ -434,42 +436,55 @@ def interactive(lang):
     return page(lang, "/interactive_3d/", T["i3d_title"][lang], T["i3d_desc"][lang], body, "/assets/img/video/KpIFWx_GQXo.webp")
 
 
-def case_card(c, lang):
-    title = e(c["title"][lang])
-    yt = f'https://www.youtube-nocookie.com/embed/{c["video"]}?autoplay=1&rel=0&hl={lang}' if c.get("video") else None
-    live = c.get("live")
-    units = ' data-units="' + ",".join(f"{k}:{v}" for k, v in c["units"].items()) + '"' if c.get("units") else ""
+FS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>')
 
-    def attrs(kind):
-        return (f'data-demo="{e(yt)}" data-kind="video" data-title="{title}"' if kind == "video"
-                else f'data-demo="{e(live)}" data-kind="live" data-title="{title}"{units}')
-    main = "video" if yt else "live"
-    buttons = ""
-    if yt:
-        buttons += f'<button class="btn sm" {attrs("video")}>{V2["watch"][lang]}</button>'
-    if live:
-        buttons += f'<button class="btn sm primary" {attrs("live")}>{V2["open"][lang]}</button>'
-    return (f'<article class="case"><button class="case-media" {attrs(main)} aria-label="{title}" '
-            f'style="background-image:url(/assets/img/{c["poster"]}.webp)"><span class="pbtn{"" if yt else " live"}">'
-            f'{V2["watch" if yt else "open"][lang]}</span></button>'
-            f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3><p>{e(c["desc"][lang])}</p>'
-            f'<div class="case-actions">{buttons}</div></div></article>')
+
+def stage_bar(lang, hidden):
+    """Row under a live scene: the block / apartment switcher (filled by site.js) and the full-screen button."""
+    return (f'<div class="stage-bar"{" hidden" if hidden else ""}><span class="units"></span>'
+            f'<button class="fs-btn" type="button" data-enter="{V2["fs_on"][lang]}" data-exit="{V2["fs_off"][lang]}">'
+            f'{FS_ICON}<span>{V2["fs_on"][lang]}</span></button></div>')
+
+
+def case_card(c, lang):
+    """Project card. The poster plays the video in place (or loads the live scene when there is no video);
+    a project with both gets one button that swaps the video for the live scene in the same frame."""
+    title = e(c["title"][lang])
+    data = f' data-title="{title}"'
+    if c.get("video"):
+        data += f' data-video="https://www.youtube-nocookie.com/embed/{c["video"]}?autoplay=1&amp;rel=0&amp;hl={lang}"'
+    if c.get("live"):
+        data += f' data-live="{e(c["live"])}"'
+    if c.get("units"):
+        data += ' data-units="' + ",".join(f"{k}:{v}" for k, v in c["units"].items()) + '"'
+    has_video = bool(c.get("video"))
+    swap = ""
+    if has_video and c.get("live"):
+        swap = (f'<div class="case-actions"><button class="btn sm primary swap" type="button" data-live="{V2["open"][lang]}" '
+                f'data-video="{V2["watch"][lang]}">{V2["open"][lang]}</button></div>')
+    return (f'<article class="case"><div class="stage"{data}><div class="media"><button class="play" type="button" aria-label="{title}" '
+            f'style="background-image:url(/assets/img/{c["poster"]}.webp)"><span class="pbtn{"" if has_video else " dot"}">'
+            f'{V2["watch" if has_video else "open"][lang]}</span></button></div>{stage_bar(lang, True)}</div>'
+            f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3><p>{e(c["desc"][lang])}</p>{swap}</div></article>')
 
 
 def interactive_v2(lang):
-    """Test version of the Interactive 3D page: projects grouped by product type, video + live demo per project."""
+    """Test version of the Interactive 3D page: projects grouped by product type."""
     sections = ""
     for i, sec in enumerate(V2_SECTIONS, 1):
         f = sec.get("featured")
         featured = ""
-        if f:
+        if f:  # a scene that works right on the page, without any extra click
             featured = (f'<div class="embed"><p class="tag">{V2["live_label"][lang]}</p>'
-                        f'<div class="media"><iframe src="{e(f["src"])}" title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>'
+                        f'<div class="stage is-live" data-title="{e(f["title"][lang])}"><div class="media"><iframe src="{e(f["src"])}" '
+                        f'title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>'
+                        f'{stage_bar(lang, False)}</div>'
                         f'<h3>{e(f["title"][lang])}</h3><p>{e(f["desc"][lang])}</p></div>')
         cards = "".join(case_card(c, lang) for c in sec["cases"])
+        grid = f'<div class="cases">{cards}</div>' if cards else ""
         sections += (f'<section class="kind"><p class="eyebrow">{i:02d}</p><h2>{sec["title"][lang]}</h2>'
-                     f'<p class="sub">{sec["sub"][lang]}</p>{featured}'
-                     f'<div class="cases{" top" if len(sec["cases"]) == 1 else ""}">{cards}</div></section>')
+                     f'<p class="sub">{sec["sub"][lang]}</p>{featured}{grid}</section>')
     body = f"""<div class="wrap">
 <header class="page-head">
   <p class="eyebrow">{T["portfolio"][lang]}</p>

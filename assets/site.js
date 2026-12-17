@@ -56,69 +56,72 @@ document.querySelectorAll('.project[data-images]').forEach(p => {
   p.addEventListener('click', () => open(p.dataset.images.split(','), 0, p.dataset.title));
 });
 
-// Full-screen window for project videos and live 3D scenes ([data-demo] buttons)
-const demoBtns = document.querySelectorAll('[data-demo]');
-if (demoBtns.length) {
+// Project frames on the Interactive 3D page (.stage): a video or a live 3D scene plays in place,
+// with a full-screen button and, where needed, a block / apartment switcher under the frame.
+document.querySelectorAll('.stage').forEach(stage => {
   const ru = document.documentElement.lang === 'ru';
-  const demo = document.createElement('div');
-  demo.className = 'demo';
-  demo.setAttribute('role', 'dialog');
-  demo.setAttribute('aria-modal', 'true');
-  demo.innerHTML = '<div class="demo-bar"><span class="demo-title"></span><span class="demo-units"></span>' +
-    '<a class="demo-ext" target="_blank" rel="noopener">' + (ru ? 'Открыть в новой вкладке ↗' : 'Open in a new tab ↗') + '</a>' +
-    '<button class="demo-x" aria-label="' + (ru ? 'Закрыть' : 'Close') + '">✕</button></div><div class="demo-body"></div>';
-  document.body.appendChild(demo);
-  const dTitle = demo.querySelector('.demo-title'), dUnits = demo.querySelector('.demo-units'),
-        dExt = demo.querySelector('.demo-ext'), dBody = demo.querySelector('.demo-body');
-  let opener = null;
-  function setFrame(src, title) {
-    dBody.innerHTML = '';
+  const media = stage.querySelector('.media'), bar = stage.querySelector('.stage-bar'),
+        unitsEl = stage.querySelector('.units'), fsBtn = stage.querySelector('.fs-btn');
+  const card = stage.closest('.case'), swap = card && card.querySelector('.swap');
+  const d = stage.dataset;
+  let liveUrl = d.live;
+
+  function frame(src) {
+    media.innerHTML = '';
     const f = document.createElement('iframe');
-    f.src = src; f.title = title;
+    f.src = src; f.title = d.title;
     f.allow = 'autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope';
     f.allowFullscreen = true;
-    dBody.appendChild(f);
-    dExt.href = src;
+    media.appendChild(f);
   }
-  // Block / apartment switcher, e.g. data-units="a:29,b:19" with a URL ending in ?unit=001a
-  function buildUnits(btn) {
-    const blocks = btn.dataset.units.split(',').map(x => x.split(':'));
+  function showLive() {
+    frame(liveUrl);
+    bar.hidden = false;
+    stage.classList.add('is-live');
+    if (swap) swap.textContent = swap.dataset.video;
+  }
+  function showVideo() {
+    if (isFs()) toggleFs();
+    frame(d.video);
+    bar.hidden = true;
+    stage.classList.remove('is-live');
+    if (swap) swap.textContent = swap.dataset.live;
+  }
+  const poster = media.querySelector('.play');
+  if (poster) poster.addEventListener('click', () => d.video ? showVideo() : showLive());
+  if (swap) swap.addEventListener('click', () => stage.classList.contains('is-live') ? showVideo() : showLive());
+
+  // Block / apartment switcher, e.g. data-units="a:29,b:19" with a scene URL ending in ?unit=001a
+  if (d.units) {
+    const blocks = d.units.split(',').map(x => x.split(':'));
     let block = blocks[0][0], num = 1;
-    const go = () => setFrame(btn.dataset.demo.replace(/unit=\w+/, 'unit=' + String(num).padStart(3, '0') + block), btn.dataset.title);
-    function render() {
+    const go = () => { liveUrl = d.live.replace(/unit=\w+/, 'unit=' + String(num).padStart(3, '0') + block); frame(liveUrl); };
+    (function render() {
       const max = +blocks.find(b => b[0] === block)[1];
       num = Math.min(num, max);
-      dUnits.innerHTML = '<span>' + (ru ? 'Блок' : 'Block') + '</span>' +
-        blocks.map(b => '<button data-b="' + b[0] + '" aria-pressed="' + (b[0] === block) + '">' + b[0].toUpperCase() + '</button>').join('') +
-        '<span>' + (ru ? 'Квартира' : 'Unit') + '</span><button data-step="-1" aria-label="' + (ru ? 'Предыдущая' : 'Previous') + '">‹</button><select aria-label="' + (ru ? 'Номер квартиры' : 'Unit number') + '">' +
+      unitsEl.innerHTML = '<span>' + (ru ? 'Блок' : 'Block') + '</span>' +
+        blocks.map(b => '<button type="button" data-b="' + b[0] + '" aria-pressed="' + (b[0] === block) + '">' + b[0].toUpperCase() + '</button>').join('') +
+        '<span>' + (ru ? 'Квартира' : 'Unit') + '</span><button type="button" data-step="-1" aria-label="' + (ru ? 'Предыдущая' : 'Previous') + '">‹</button>' +
+        '<select aria-label="' + (ru ? 'Номер квартиры' : 'Unit number') + '">' +
         Array.from({ length: max }, (_, i) => '<option' + (i + 1 === num ? ' selected' : '') + '>' + (i + 1) + '</option>').join('') +
-        '</select><button data-step="1" aria-label="' + (ru ? 'Следующая' : 'Next') + '">›</button>';
-      dUnits.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { block = b.dataset.b; render(); go(); });
-      dUnits.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { num = (num - 1 + +b.dataset.step + max) % max + 1; render(); go(); });
-      dUnits.querySelector('select').onchange = ev => { num = +ev.target.value; go(); };
-    }
-    render();
+        '</select><button type="button" data-step="1" aria-label="' + (ru ? 'Следующая' : 'Next') + '">›</button>';
+      unitsEl.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { block = b.dataset.b; render(); go(); });
+      unitsEl.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { num = (num - 1 + +b.dataset.step + max) % max + 1; render(); go(); });
+      unitsEl.querySelector('select').onchange = ev => { num = +ev.target.value; go(); };
+    })();
   }
-  function openDemo(btn) {
-    opener = btn;
-    demo.classList.toggle('video', btn.dataset.kind === 'video');
-    demo.classList.toggle('has-units', !!btn.dataset.units);
-    dTitle.textContent = btn.dataset.title;
-    dExt.style.display = btn.dataset.kind === 'video' ? 'none' : '';
-    dUnits.innerHTML = '';
-    if (btn.dataset.units) buildUnits(btn);
-    setFrame(btn.dataset.demo, btn.dataset.title);
-    demo.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    demo.querySelector('.demo-x').focus();
+
+  // Full screen: the browser's own mode where it exists, otherwise the frame is stretched over the page (iPhone)
+  function isFs() { return document.fullscreenElement === stage || stage.classList.contains('fs'); }
+  function label() { fsBtn.querySelector('span').textContent = isFs() ? fsBtn.dataset.exit : fsBtn.dataset.enter; }
+  function pseudo(on) { stage.classList.toggle('fs', on); document.body.style.overflow = on ? 'hidden' : ''; label(); }
+  function toggleFs() {
+    if (document.fullscreenElement === stage) document.exitFullscreen();
+    else if (stage.classList.contains('fs')) pseudo(false);
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => pseudo(true));
+    else pseudo(true);
   }
-  function closeDemo() {
-    demo.classList.remove('open');
-    dBody.innerHTML = '';
-    document.body.style.overflow = '';
-    if (opener) opener.focus();
-  }
-  demoBtns.forEach(b => b.addEventListener('click', () => openDemo(b)));
-  demo.querySelector('.demo-x').onclick = closeDemo;
-  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && demo.classList.contains('open')) closeDemo(); });
-}
+  fsBtn.addEventListener('click', toggleFs);
+  document.addEventListener('fullscreenchange', label);
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && stage.classList.contains('fs')) pseudo(false); });
+});
