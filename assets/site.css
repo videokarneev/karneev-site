@@ -146,6 +146,7 @@ h3{font-size:19px;margin:0 0 6px}
    (16px top/bottom; 16 / 24 / 32px on the sides, switching at the app's 640px and 1024px widths).
    The iframe is made larger than the frame by exactly that padding, so the light edge is cut off. */
 .embed .media.crop{container-type:inline-size;border:0;border-radius:32px;background:#0d0f10}
+.media.crop .play{border-radius:32px;overflow:hidden}
 .media.crop iframe{inset:auto;top:-16px;left:-16px;width:calc(100% + 32px);height:calc(100% + 32px)}
 @container (min-width:592px){.media.crop iframe{left:-24px;width:calc(100% + 48px)}}
 @container (min-width:960px){.media.crop iframe{left:-32px;width:calc(100% + 64px)}}

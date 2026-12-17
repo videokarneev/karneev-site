@@ -189,6 +189,7 @@ V2_SECTIONS = [
      "featured": {
          "src": XR + "/catalog/union-tower/",
          "crop": True,  # the app draws a light frame around the scene; cut it off (see .media.crop in site.css)
+         "heavy": "scenes/union-tower",  # ~40 MB: loads at once on computers, on phones only after a tap on this poster
          "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
          "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
                   "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
@@ -475,11 +476,17 @@ def interactive_v2(lang):
         f = sec.get("featured")
         featured = ""
         if f:  # a scene that works right on the page, without any extra click
-            featured = (f'<div class="embed">'
-                        f'<div class="stage is-live" data-title="{e(f["title"][lang])}"><div class="media{" crop" if f.get("crop") else ""}"><iframe src="{e(f["src"])}" '
-                        f'title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>'
-                        f'{stage_bar(lang, False)}</div>'
-                        f'<h3>{e(f["title"][lang])}</h3><p>{e(f["desc"][lang])}</p></div>')
+            title = e(f["title"][lang])
+            crop = " crop" if f.get("crop") else ""
+            if f.get("heavy"):  # poster first; site.js loads the scene at once on wide screens
+                stage = (f'<div class="stage" data-title="{title}" data-live="{e(f["src"])}" data-auto="desktop"><div class="media{crop}">'
+                         f'<button class="play" type="button" aria-label="{title}" style="background-image:url(/assets/img/{f["heavy"]}.webp)">'
+                         f'<span class="pbtn dot">{V2["open"][lang]}</span></button></div>{stage_bar(lang, True)}</div>')
+            else:
+                stage = (f'<div class="stage is-live" data-title="{title}"><div class="media{crop}"><iframe src="{e(f["src"])}" title="{title}" '
+                         f'loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>'
+                         f'{stage_bar(lang, False)}</div>')
+            featured = f'<div class="embed">{stage}<h3>{title}</h3><p>{e(f["desc"][lang])}</p></div>'
         cards = "".join(case_card(c, lang) for c in sec["cases"])
         grid = f'<div class="cases">{cards}</div>' if cards else ""
         sections += (f'<section class="kind"><h2>{sec["title"][lang]}</h2>'

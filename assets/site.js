@@ -90,6 +90,8 @@ document.querySelectorAll('.stage').forEach(stage => {
   const poster = media.querySelector('.play');
   if (poster) poster.addEventListener('click', () => d.video ? showVideo() : showLive());
   if (swap) swap.addEventListener('click', () => stage.classList.contains('is-live') ? showVideo() : showLive());
+  // A heavy scene: starts by itself on computers; on phones it waits for a tap on the poster
+  if (d.auto === 'desktop' && window.matchMedia('(min-width: 821px)').matches) showLive();
 
   // Layout switcher: data-variants="001a,003b,..." gives numbered buttons that change ?unit= in the scene URL
   if (d.variants) {
