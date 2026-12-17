@@ -40,7 +40,6 @@ T = {
     "nav_contacts": {"en": "Contacts", "ru": "Контакты"},
     "menu": {"en": "Menu", "ru": "Меню"},
     "portfolio": {"en": "Portfolio", "ru": "Портфолио"},
-    "play": {"en": "Play video", "ru": "Смотреть видео"},
     "cv": {"en": "Download CV (PDF)", "ru": "Скачать резюме (PDF)"},
     "lead": {
         "en": "I design interactive WebGL scenes and create high-quality visual content for products, architecture and marketing — from real-estate presentations people can explore in the browser to photorealistic renders and composites.",
@@ -102,20 +101,6 @@ TOOLS = [
       "ru": "Генеративные нейросети для разработки визуальных концепций, ускорения работы и доработки изображений."}),
 ]
 
-VIDEOS = [  # (youtube id, title): the home page shows three of them at random
-    ("ua0N4ZhShAU", {"en": "Cottage settlement in Batumi", "ru": "Коттеджный посёлок в Батуми"}),
-    ("XvK-BvnKjiM", {"en": "Apartment presentation with a floor selector for a project in Bali",
-                     "ru": "Презентация апартаментов с выбором этажа для проекта на Бали"}),
-    ("eJZimO2_xic", {"en": "The OKTO developer’s website with an interactive 3D widget",
-                     "ru": "Сайт застройщика OKTO с интерактивным 3D-виджетом"}),
-    ("UzruWbagsUo", {"en": "A virtual walk through a city courtyard", "ru": "Виртуальная прогулка по городскому двору"}),
-    ("ZhbcZwYEXa8", {"en": "A virtual walk through a city district", "ru": "Виртуальная прогулка по городскому району"}),
-    ("jXBJfqteqWw", {"en": "A virtual exhibition of visual art", "ru": "Виртуальная выставка визуального искусства"}),
-    ("KpIFWx_GQXo", {"en": "A presentation of a villa with a finished interior", "ru": "Презентация виллы с готовым интерьером"}),
-    ("vbfhEeqHtXk", {"en": "A building model presentation with a block selector",
-                     "ru": "Презентация модели здания с выбором блока"}),
-]
-
 PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
     ({"en": "3D photo compositing", "ru": "3D-композитинг в фотографию"},
      {"en": "A 3D object integrated into a real photograph with matched light and perspective.",
@@ -165,6 +150,7 @@ V2 = {
 # Live scene embedded right on the page (light, has its own "view in 3D" button)
 V2_APARTMENT = {
     "src": XR + "/apartment/index.html",
+    "poster": "scenes/apartment",  # used when the project is shown as a card on the home page
     "title": {"en": "Interactive apartment", "ru": "Интерактивная квартира"},
     "desc": {"en": "A WebGL apartment presentation: rotate, zoom and walk through the space.",
              "ru": "WebGL-презентация квартиры: вращайте, приближайте и осматривайте планировку."},
@@ -357,14 +343,6 @@ def footer(lang):
 </div></footer>"""
 
 
-def video(vid, title, lang):
-    """Click-to-play YouTube tile: the player loads only after the click."""
-    src = f"https://www.youtube-nocookie.com/embed/{vid}?autoplay=1&rel=0&hl={lang}"
-    return (f'<div class="item"><div class="media"><button class="play" data-src="{e(src)}" aria-label="{e(title[lang])}" '
-            f'style="background-image:url(/assets/img/video/{vid}.webp)"><span class="pbtn">{T["play"][lang]}</span></button></div>'
-            f'<h3>{e(title[lang])}</h3></div>')
-
-
 # Shows a random set of tiles on every page load (CSS hides all but the first three)
 SHUFFLE = ('<script>(function(g){var a=[].slice.call(g.children),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));'
            't=a[i];a[i]=a[j];a[j]=t}a.forEach(function(x){g.appendChild(x)})})(document.currentScript.previousElementSibling)</script>')
@@ -373,7 +351,7 @@ SHUFFLE = ('<script>(function(g){var a=[].slice.call(g.children),i,j,t;for(i=a.l
 def home(lang):
     p, pre = PERSON, PREFIX[lang]
     tools = "".join(f'<div class="tool"><b>{i:02d}</b><h3>{e(t[lang])}</h3><p>{e(d[lang])}</p></div>' for i, (t, d) in enumerate(TOOLS, 1))
-    picks = "".join(video(vid, title, lang) for vid, title in VIDEOS)
+    picks = "".join(case_card(c, lang, compact=True) for c in all_projects())
     body = f"""<div class="wrap">
 <section class="hero">
   <div>
@@ -413,9 +391,22 @@ def stage_bar(lang, hidden):
             f'{FS_ICON}<span>{V2["fs_on"][lang]}</span></button></div>')
 
 
-def case_card(c, lang):
+def all_projects():
+    """Every project of the Interactive 3D page as a card: the home page shows three of them at random."""
+    out = []
+    for sec in V2_SECTIONS:
+        f = sec.get("featured")
+        if f:
+            out.append({"poster": f.get("heavy") or f["poster"], "tag": "demo", "live": f["src"], "title": f["title"],
+                        "desc": f["desc"], "crop": f.get("crop")})
+        out += sec["cases"]
+    return out
+
+
+def case_card(c, lang, compact=False):
     """Project card. The poster plays the video in place (or loads the live scene when there is no video);
-    a project with both gets one button that swaps the video for the live scene in the same frame."""
+    a project with both gets one button that swaps the video for the live scene in the same frame.
+    compact leaves the description out (home page)."""
     title = e(c["title"][lang])
     data = f' data-title="{title}"'
     if c.get("video"):
@@ -429,10 +420,11 @@ def case_card(c, lang):
     if has_video and c.get("live"):
         swap = (f'<div class="case-actions"><button class="btn sm primary swap" type="button" data-live="{V2["open"][lang]}" '
                 f'data-video="{V2["watch"][lang]}">{V2["open"][lang]}</button></div>')
-    return (f'<article class="case"><div class="stage"{data}><div class="media"><button class="play" type="button" aria-label="{title}" '
+    desc = "" if compact else f'<p>{e(c["desc"][lang])}</p>'
+    return (f'<article class="case"><div class="stage"{data}><div class="media{" crop" if c.get("crop") else ""}"><button class="play" type="button" aria-label="{title}" '
             f'style="background-image:url(/assets/img/{c["poster"]}.webp)"><span class="pbtn{"" if has_video else " dot"}">'
             f'{V2["watch" if has_video else "open"][lang]}</span></button></div>{stage_bar(lang, True)}</div>'
-            f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3><p>{e(c["desc"][lang])}</p>{swap}</div></article>')
+            f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3>{desc}{swap}</div></article>')
 
 
 def interactive(lang):

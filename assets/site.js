@@ -6,18 +6,6 @@ if (burger) burger.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', open);
 });
 
-// Click-to-load embeds (YouTube, WebGL scenes): nothing heavy loads until the visitor asks for it
-document.querySelectorAll('.play[data-src]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = btn.dataset.src;
-    f.title = btn.getAttribute('aria-label') || 'Embedded content';
-    f.allow = 'autoplay; fullscreen; xr-spatial-tracking; accelerometer; gyroscope';
-    f.allowFullscreen = true;
-    btn.replaceWith(f);
-  });
-});
-
 // Lightbox: works for single galleries (.masonry) and grouped projects (.project with data-images)
 const lb = document.createElement('div');
 lb.className = 'lb';
