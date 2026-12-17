@@ -146,6 +146,9 @@ V2 = {
     "case": {"en": "Client project", "ru": "Проект для клиента"},
     "fs_on": {"en": "Full screen", "ru": "На весь экран"},
     "fs_off": {"en": "Exit full screen", "ru": "Свернуть"},
+    # tip shown over a scene for a few seconds (touch screens / mouse)
+    "hint_rotate_touch": {"en": "Swipe to rotate the building", "ru": "Проведите пальцем, чтобы повернуть здание"},
+    "hint_rotate_mouse": {"en": "Drag to rotate the building", "ru": "Потяните мышью, чтобы повернуть здание"},
     "title": {"en": "Interactive 3D for real estate — Viktor Karneev", "ru": "Интерактивное 3D для недвижимости — Виктор Карнеев"},
 }
 # Live scene embedded right on the page (light, has its own "view in 3D" button)
@@ -164,6 +167,7 @@ V2_SECTIONS = [
          "src": XR + "/catalog/union-tower/",
          "crop": True,  # the app draws a light frame around the scene; cut it off (see .media.crop in site.css)
          "heavy": "scenes/union-tower",  # ~40 MB: loads at once on computers, on phones only after a tap on this poster
+         "hint": "rotate",  # a short-lived tip over the scene: the building can be rotated
          "id": "union-tower", "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
          "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
                   "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
@@ -388,6 +392,12 @@ FS_ICON = ('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="
            'stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>')
 
 
+def hint_attrs(kind, lang):
+    if not kind:
+        return ""
+    return f' data-hint-touch="{V2[f"hint_{kind}_touch"][lang]}" data-hint-mouse="{V2[f"hint_{kind}_mouse"][lang]}"'
+
+
 def stage_bar(lang, hidden):
     """Row under a live scene: the layout switcher (filled by site.js) and the full-screen button."""
     return (f'<div class="stage-bar"{" hidden" if hidden else ""}><span class="units"></span>'
@@ -402,7 +412,7 @@ def all_projects():
         f = sec.get("featured")
         if f:
             out.append({"id": f["id"], "poster": f.get("heavy") or f["poster"], "tag": "demo", "live": f["src"], "title": f["title"],
-                        "desc": f["desc"], "crop": f.get("crop")})
+                        "desc": f["desc"], "crop": f.get("crop"), "hint": f.get("hint")})
         out += sec["cases"]
     return out
 
@@ -421,6 +431,7 @@ def case_card(c, lang, compact=False):
         data += ' data-variants="' + ",".join(c["variants"]) + '"'
     if c.get("fit"):
         data += f' data-fit="{c["fit"]}"'
+    data += hint_attrs(c.get("hint"), lang)
     has_video = bool(c.get("video"))
     swap = ""
     if has_video and c.get("live"):
@@ -443,7 +454,7 @@ def interactive(lang):
             title = e(f["title"][lang])
             crop = " crop" if f.get("crop") else ""
             if f.get("heavy"):  # poster first; site.js loads the scene at once on wide screens
-                stage = (f'<div class="stage" data-title="{title}" data-live="{e(f["src"])}" data-auto="desktop"><div class="media{crop}">'
+                stage = (f'<div class="stage" data-title="{title}" data-live="{e(f["src"])}" data-auto="desktop"{hint_attrs(f.get("hint"), lang)}><div class="media{crop}">'
                          f'<button class="play" type="button" aria-label="{title}" style="background-image:url(/assets/img/{f["heavy"]}.webp)">'
                          f'<span class="pbtn dot">{V2["open"][lang]}</span></button></div>{stage_bar(lang, True)}</div>')
             else:

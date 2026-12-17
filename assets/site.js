@@ -62,6 +62,33 @@ document.querySelectorAll('.stage').forEach(stage => {
     f.allowFullscreen = true;
     media.appendChild(f);
     fit();
+    if (src === liveUrl) hint(f);
+  }
+  // A tip over the scene ("swipe to rotate"): appears once the scene is on screen, goes away after a few
+  // seconds or as soon as the visitor touches the scene. It never catches clicks itself.
+  let hinted = false;
+  function hint(f) {
+    if (!d.hintTouch || hinted) return;
+    const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    const h = document.createElement('div');
+    h.className = 'hint';
+    h.innerHTML = '<svg viewBox="0 0 56 24" aria-hidden="true"><path d="M9 6 3 12l6 6M47 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="12" r="6"/></svg><span></span>';
+    h.querySelector('span').textContent = touch ? d.hintTouch : d.hintMouse;
+    media.appendChild(h);
+    let timer;
+    const hide = () => { hinted = true; clearTimeout(timer); clearInterval(watch); h.classList.remove('on'); setTimeout(() => h.remove(), 700); };
+    // The scene is another site's frame, so what the visitor does inside it is not visible here.
+    // Two signs are: focus moving into the frame (a tap) and the mouse pointer coming over it.
+    const watch = setInterval(() => { if (document.activeElement === f) hide(); }, 250);
+    f.addEventListener('mouseenter', () => { if (h.classList.contains('on')) { clearTimeout(timer); timer = setTimeout(hide, 1800); } });
+    f.addEventListener('load', () => {
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        timer = setTimeout(() => { if (hinted) return; h.classList.add('on'); timer = setTimeout(hide, 6000); }, 2500);
+      }, { threshold: 0.6 });
+      io.observe(media);
+    });
   }
   // Some scenes draw their content at a fixed pixel size and do not adapt to a small frame.
   // data-fit="WxH" is the smallest window such a scene needs: when the frame is smaller,
