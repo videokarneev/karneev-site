@@ -159,6 +159,102 @@ PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
       "ru": "Концепт-изображения, созданные генеративным ИИ и доработанные в Photoshop."}, [19, 20]),
 ]
 
+# --- New Interactive 3D page (test): projects grouped by product type -------------------------
+# Each case: poster image, title, description, tag; "video" is a YouTube id, "live" is a scene URL.
+# "units" turns on the block / apartment switcher in the live window (number of units per block).
+XR = "https://xrplace.io"
+V2 = {
+    "intro": {
+        "en": "Interactive 3D lets buyers explore a project directly in the browser: pick an apartment, look around the territory, check the location. Below are four kinds of tools I build for real estate developers. Every project can be watched as a short video or opened live.",
+        "ru": "Интерактивное 3D позволяет покупателю изучать проект прямо в браузере: выбрать квартиру, осмотреть территорию, оценить локацию. Ниже четыре типа инструментов, которые я делаю для застройщиков. Каждый проект можно посмотреть в коротком видео или открыть вживую."},
+    "role": {
+        "en": "The projects were made at XR Place, the proptech startup I co-founded. My part: 3D graphics, interface and scene optimization.",
+        "ru": "Проекты сделаны в XR Place — проптех-стартапе, сооснователем которого я являюсь. Моя часть: графика, интерфейс и оптимизация сцен."},
+    "watch": {"en": "Watch video", "ru": "Смотреть видео"},
+    "open": {"en": "Open live", "ru": "Открыть вживую"},
+    "demo": {"en": "Demo", "ru": "Демо"},
+    "case": {"en": "Client project", "ru": "Проект для клиента"},
+    "live_label": {"en": "Live — try it right here", "ru": "Вживую — попробуйте прямо здесь"},
+    "title": {"en": "Interactive 3D for real estate — Viktor Karneev", "ru": "Интерактивное 3D для недвижимости — Виктор Карнеев"},
+}
+V2_FEATURED = {
+    "src": XR + "/catalog/alphecca",
+    "title": {"en": "Alphecca — sales catalog with a night map", "ru": "Alphecca — каталог продаж с ночной картой"},
+    "desc": {"en": "A tower catalog: facade, floor plans, apartment cards, comparison and a map.",
+             "ru": "Каталог башни: фасад, поэтажные планы, карточки квартир, сравнение и карта."},
+}
+V2_SECTIONS = [
+    {"title": {"en": "Sales catalogs", "ru": "Каталоги продаж"},
+     "sub": {"en": "The whole building on one screen: facade, floors, apartments, table and map, with filters by rooms, area, price and floor.",
+             "ru": "Весь дом на одном экране: фасад, этажи, квартиры, таблица и карта, с фильтрами по комнатам, площади, цене и этажу."},
+     "featured": V2_FEATURED,
+     "cases": [
+         {"poster": "scenes/union-tower", "tag": "demo", "live": XR + "/catalog/union-tower/",
+          "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
+          "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
+                   "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
+     ]},
+    {"title": {"en": "3D maps", "ru": "3D-карты"},
+     "sub": {"en": "Location, surroundings and routes: the project on a real map with distances and travel time, in day and night modes.",
+             "ru": "Локация, окружение и маршруты: проект на настоящей карте с расстояниями и временем в пути, в дневном и ночном режиме."},
+     "cases": [
+         {"poster": "scenes/kura-kura-bali", "tag": "case", "live": "https://www.xrplace.io/scenes/island-bali/",
+          "title": {"en": "Kura Kura Bali — 3D map for selling land plots", "ru": "Kura Kura Bali — 3D-карта для продажи участков"},
+          "desc": {"en": "An island map with districts, points of interest and routes with distance and travel time.",
+                   "ru": "Карта острова с районами, точками интереса и маршрутами с расстоянием и временем в пути."}},
+         {"poster": "scenes/prime-industrial-city", "tag": "case",
+          "live": "https://www.xrplace.io/scenes/prime-industrial-city/demo-1/#/3dmap",
+          "title": {"en": "Prime Industrial City — 3D map, Riyadh", "ru": "Prime Industrial City — 3D-карта, Эр-Рияд"},
+          "desc": {"en": "Routes from the site to the airport, the city centre and the dry port, with a night mode.",
+                   "ru": "Маршруты от площадки до аэропорта, центра города и сухого порта, с ночным режимом."}},
+     ]},
+    {"title": {"en": "Apartment plans", "ru": "Планировки квартир"},
+     "sub": {"en": "Every unit as a furnished top-down plan that opens in 3D with one button. Embedded into the developer’s website.",
+             "ru": "Каждая квартира — меблированный план сверху, который одной кнопкой открывается в 3D. Встраивается в сайт застройщика."},
+     "cases": [
+         {"poster": "video/eJZimO2_xic", "tag": "case", "video": "eJZimO2_xic",
+          "live": "https://www.xrplace.io/scenes/okto/arthouse/final/index.html?unit=001a", "units": {"a": 29, "b": 19},
+          "title": {"en": "OKTO Art House — 48 apartment plans", "ru": "OKTO Art House — 48 планировок"},
+          "desc": {"en": "An interactive 3D widget on the developer’s website: blocks A and B, every unit opens by its number.",
+                   "ru": "Интерактивный 3D-виджет на сайте застройщика: блоки A и B, каждая квартира открывается по номеру."}},
+         {"poster": "video/XvK-BvnKjiM", "tag": "case", "video": "XvK-BvnKjiM",
+          "live": XR + "/scenes/artboutique/interactive_catalog/index.html",
+          "title": {"en": "Art Boutique, Bali — apartment selector", "ru": "Art Boutique, Бали — выборщик апартаментов"},
+          "desc": {"en": "Apartment presentation with a floor selector for a project in Bali.",
+                   "ru": "Презентация апартаментов с выбором этажа для проекта на Бали."}},
+         {"poster": "scenes/apartment", "tag": "demo", "live": XR + "/apartment/index.html",
+          "title": {"en": "Apartment explorer", "ru": "Интерактивная квартира"},
+          "desc": {"en": "A WebGL apartment presentation: rotate, zoom and walk through the space.",
+                   "ru": "WebGL-презентация квартиры: вращайте, приближайте и осматривайте планировку."}},
+     ]},
+    {"title": {"en": "Virtual walks", "ru": "Виртуальные прогулки"},
+     "sub": {"en": "Real-time scenes where the buyer walks through the territory, the building or the interior on their own.",
+             "ru": "Сцены в реальном времени, где покупатель сам проходит по территории, зданию или интерьеру."},
+     "cases": [
+         {"poster": "video/vbfhEeqHtXk", "tag": "case", "video": "vbfhEeqHtXk", "live": XR + "/apart/alphecca/03/index.html",
+          "title": {"en": "Alphecca Batumi — building model with a block selector", "ru": "Alphecca Batumi — модель здания с выбором блока"},
+          "desc": {"en": "A 3D model of the tower with a selector of blocks.",
+                   "ru": "3D-модель башни с выбором блоков."}},
+         {"poster": "video/jXBJfqteqWw", "tag": "case", "video": "jXBJfqteqWw", "live": XR + "/museumcode/patagonia01/index.html",
+          "title": {"en": "Museum Code — virtual exhibition", "ru": "«Код музея» — виртуальная выставка"},
+          "desc": {"en": "A virtual hall for an exhibition of visual art.", "ru": "Виртуальный зал для выставки визуального искусства."}},
+         {"poster": "video/UzruWbagsUo", "tag": "demo", "video": "UzruWbagsUo", "live": XR + "/yard/demo/index.html",
+          "title": {"en": "A walk through a city courtyard", "ru": "Прогулка по городскому двору"},
+          "desc": {"en": "A courtyard of a residential complex that can be explored on foot.",
+                   "ru": "Двор жилого комплекса, по которому можно пройтись."}},
+         {"poster": "video/ZhbcZwYEXa8", "tag": "demo", "video": "ZhbcZwYEXa8", "live": XR + "/town/demo/index.html",
+          "title": {"en": "A walk through a city district", "ru": "Прогулка по городскому кварталу"},
+          "desc": {"en": "A whole city district in real time.",
+                   "ru": "Целый квартал в реальном времени."}},
+         {"poster": "video/KpIFWx_GQXo", "tag": "case", "video": "KpIFWx_GQXo",
+          "title": {"en": "A villa with a finished interior", "ru": "Вилла с готовым интерьером"},
+          "desc": {"en": "A presentation of a villa from the outside and inside.", "ru": "Презентация виллы снаружи и внутри."}},
+         {"poster": "video/ua0N4ZhShAU", "tag": "case", "video": "ua0N4ZhShAU",
+          "title": {"en": "Cottage settlement in Batumi", "ru": "Коттеджный посёлок в Батуми"},
+          "desc": {"en": "An interactive presentation of a cottage settlement.", "ru": "Интерактивная презентация коттеджного посёлка."}},
+     ]},
+]
+
 PAGES = ["/", "/interactive_3d/", "/visual_production/", "/personal_work/"]
 NAV = [("/", "nav_home"), ("/interactive_3d/", "nav_i3d"), ("/visual_production/", "nav_vp"), ("/personal_work/", "nav_pw")]
 
@@ -191,17 +287,20 @@ def counters():
     return out
 
 
-def page(lang, path, title, desc, body, og_image="/assets/img/common/portrait.webp", translated=True):
-    """path is the language-neutral path ("/", "/interactive_3d/"); the language prefix is added here."""
+def page(lang, path, title, desc, body, og_image="/assets/img/common/portrait.webp", translated=True, noindex=False, nav_path=None):
+    """path is the language-neutral path ("/", "/interactive_3d/"); the language prefix is added here.
+    noindex hides a page from search engines (test pages); nav_path picks the highlighted menu item."""
     pre = PREFIX[lang]
     url = SITE + pre + path
     other = "ru" if lang == "en" else "en"
     cur = ' aria-current="page"'
-    nav = "".join(f'<a href="{pre}{h}"{cur if h == path else ""}>{T[k][lang]}</a>' for h, k in NAV)
+    nav = "".join(f'<a href="{pre}{h}"{cur if h == (nav_path or path) else ""}>{T[k][lang]}</a>' for h, k in NAV)
     nav += f'<a href="#contacts">{T["nav_contacts"][lang]}</a>'
     nav += f'<a class="lang" href="{PREFIX[other]}{path if translated else "/"}" hreflang="{other}" lang="{other}">{other.upper()}</a>'
     alternates = ""
-    if translated:
+    if noindex:
+        alternates = '<meta name="robots" content="noindex">\n'
+    elif translated:
         alternates = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{PREFIX[l]}{path}">\n' for l in LANGS)
         alternates += f'<link rel="alternate" hreflang="x-default" href="{SITE}{path}">\n'
     ld = json.dumps({"@context": "https://schema.org", "@type": "Person", "name": PERSON["name"][lang],
@@ -337,6 +436,55 @@ def interactive(lang):
     return page(lang, "/interactive_3d/", T["i3d_title"][lang], T["i3d_desc"][lang], body, "/assets/img/video/KpIFWx_GQXo.webp")
 
 
+def case_card(c, lang):
+    title = e(c["title"][lang])
+    yt = f'https://www.youtube-nocookie.com/embed/{c["video"]}?autoplay=1&rel=0&hl={lang}' if c.get("video") else None
+    live = c.get("live")
+    units = ' data-units="' + ",".join(f"{k}:{v}" for k, v in c["units"].items()) + '"' if c.get("units") else ""
+
+    def attrs(kind):
+        return (f'data-demo="{e(yt)}" data-kind="video" data-title="{title}"' if kind == "video"
+                else f'data-demo="{e(live)}" data-kind="live" data-title="{title}"{units}')
+    main = "video" if yt else "live"
+    buttons = ""
+    if yt:
+        buttons += f'<button class="btn sm" {attrs("video")}>{V2["watch"][lang]}</button>'
+    if live:
+        buttons += f'<button class="btn sm primary" {attrs("live")}>{V2["open"][lang]}</button>'
+    return (f'<article class="case"><button class="case-media" {attrs(main)} aria-label="{title}" '
+            f'style="background-image:url(/assets/img/{c["poster"]}.webp)"><span class="pbtn{"" if yt else " live"}">'
+            f'{V2["watch" if yt else "open"][lang]}</span></button>'
+            f'<div class="case-body"><p class="tag">{V2[c["tag"]][lang]}</p><h3>{title}</h3><p>{e(c["desc"][lang])}</p>'
+            f'<div class="case-actions">{buttons}</div></div></article>')
+
+
+def interactive_v2(lang):
+    """Test version of the Interactive 3D page: projects grouped by product type, video + live demo per project."""
+    sections = ""
+    for i, sec in enumerate(V2_SECTIONS, 1):
+        f = sec.get("featured")
+        featured = ""
+        if f:
+            featured = (f'<div class="live"><p class="tag">{V2["live_label"][lang]}</p>'
+                        f'<div class="media"><iframe src="{e(f["src"])}" title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>'
+                        f'<h3>{e(f["title"][lang])}</h3><p>{e(f["desc"][lang])}</p></div>')
+        cards = "".join(case_card(c, lang) for c in sec["cases"])
+        sections += (f'<section class="kind"><p class="eyebrow">{i:02d}</p><h2>{sec["title"][lang]}</h2>'
+                     f'<p class="sub">{sec["sub"][lang]}</p>{featured}'
+                     f'<div class="cases{" single" if len(sec["cases"]) == 1 else ""}">{cards}</div></section>')
+    body = f"""<div class="wrap">
+<header class="page-head">
+  <p class="eyebrow">{T["portfolio"][lang]}</p>
+  <h1>{T["nav_i3d"][lang]}</h1>
+  <p>{V2["intro"][lang]}</p>
+  <p class="role-note">{V2["role"][lang]}</p>
+</header>
+{sections}
+</div>"""
+    return page(lang, "/interactive_3d_v2/", V2["title"][lang], T["i3d_desc"][lang], body,
+                "/assets/img/scenes/union-tower.webp", noindex=True, nav_path="/interactive_3d/")
+
+
 def visual(lang):
     cards = ""
     for title, desc, nums in PROJECTS:
@@ -390,6 +538,7 @@ BUILDERS = {"/": home, "/interactive_3d/": interactive, "/visual_production/": v
 for lang in LANGS:
     for path, build in BUILDERS.items():
         write((PREFIX[lang] + path).lstrip("/") + "index.html", build(lang))
+    write((PREFIX[lang] + "/interactive_3d_v2/").lstrip("/") + "index.html", interactive_v2(lang))  # test page, not in menu or sitemap
 write("404.html", notfound())
 
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
