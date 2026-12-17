@@ -165,8 +165,8 @@ PROJECTS = [  # (title, short description, image numbers from assets/img/vp)
 XR = "https://xrplace.io"
 V2 = {
     "intro": {
-        "en": "Interactive 3D lets buyers explore a project directly in the browser: pick an apartment, look around the territory, check the location. Below are four kinds of tools I build for real estate developers. Every project can be watched as a short video or opened live.",
-        "ru": "Интерактивное 3D позволяет покупателю изучать проект прямо в браузере: выбрать квартиру, осмотреть территорию, оценить локацию. Ниже четыре типа инструментов, которые я делаю для застройщиков. Каждый проект можно посмотреть в коротком видео или открыть вживую."},
+        "en": "Interactive 3D helps sell real estate even before construction starts: buyers pick an apartment, look around the territory and check the location right in the browser, on a computer or a phone, with no app to install. Below are four kinds of these tools. Every scene is live and working — open any of them and try.",
+        "ru": "Интерактивное 3D помогает продавать недвижимость ещё до начала стройки: покупатель сам выбирает квартиру, осматривает территорию и оценивает локацию прямо в браузере, на компьютере и на телефоне, без установки приложений. Ниже четыре типа таких инструментов. Все сцены рабочие — откройте любую и попробуйте."},
     "watch": {"en": "Watch video", "ru": "Смотреть видео"},
     "open": {"en": "Open live", "ru": "Открыть вживую"},
     "demo": {"en": "Demo", "ru": "Демо"},
