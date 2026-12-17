@@ -142,6 +142,14 @@ h3{font-size:19px;margin:0 0 6px}
 .btn.sm{padding:9px 16px;font-size:14px;cursor:pointer;font-family:var(--font)}
 .pbtn.dot::before{border:0!important;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(79,179,169,.25)}
 
+/* Union Tower catalog: the app has its own light page background with padding around the scene
+   (16px top/bottom; 16 / 24 / 32px on the sides, switching at the app's 640px and 1024px widths).
+   The iframe is made larger than the frame by exactly that padding, so the light edge is cut off. */
+.embed .media.crop{container-type:inline-size;border:0;border-radius:32px;background:#0d0f10}
+.media.crop iframe{inset:auto;top:-16px;left:-16px;width:calc(100% + 32px);height:calc(100% + 32px)}
+@container (min-width:592px){.media.crop iframe{left:-24px;width:calc(100% + 48px)}}
+@container (min-width:960px){.media.crop iframe{left:-32px;width:calc(100% + 64px)}}
+
 /* a frame that holds a video or a live scene, with a row of controls under it */
 .stage .media{margin-bottom:0}
 .stage-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;font-size:14px;color:var(--muted)}
@@ -157,3 +165,4 @@ h3{font-size:19px;margin:0 0 6px}
 .stage.fs{position:fixed;inset:0;z-index:70}
 .stage:fullscreen .media,.stage.fs .media{flex:1;min-height:0;aspect-ratio:auto;border-radius:0;border:0}
 .stage:fullscreen .stage-bar,.stage.fs .stage-bar{padding:10px 14px}
+.stage:fullscreen .media.crop,.stage.fs .media.crop{border-radius:32px}

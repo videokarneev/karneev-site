@@ -188,6 +188,7 @@ V2_SECTIONS = [
              "ru": "Весь дом на одном экране: фасад, этажи, квартиры, таблица и карта, с фильтрами по комнатам, площади, цене и этажу."},
      "featured": {
          "src": XR + "/catalog/union-tower/",
+         "crop": True,  # the app draws a light frame around the scene; cut it off (see .media.crop in site.css)
          "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
          "desc": {"en": "A residential complex with a 360° spin of the building, floors, an apartment table and a map.",
                   "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
@@ -475,7 +476,7 @@ def interactive_v2(lang):
         featured = ""
         if f:  # a scene that works right on the page, without any extra click
             featured = (f'<div class="embed">'
-                        f'<div class="stage is-live" data-title="{e(f["title"][lang])}"><div class="media"><iframe src="{e(f["src"])}" '
+                        f'<div class="stage is-live" data-title="{e(f["title"][lang])}"><div class="media{" crop" if f.get("crop") else ""}"><iframe src="{e(f["src"])}" '
                         f'title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen></iframe></div>'
                         f'{stage_bar(lang, False)}</div>'
                         f'<h3>{e(f["title"][lang])}</h3><p>{e(f["desc"][lang])}</p></div>')
