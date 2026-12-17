@@ -11,7 +11,7 @@
 | `interactive_3d/`, `visual_production/`, `personal_work/` | Разделы (адреса те же, что на Tilda) |
 | `ru/` | Русская версия тех же страниц |
 | `assets/cv/` | Резюме в PDF: английское и русское |
-| `tools/cv/` | Исходник русского резюме (`cv-ru.html`) и скрипт, который делает из него PDF |
+| `tools/cv/` | Исходники резюме (`cv-en.html`, `cv-ru.html`) и скрипт, который делает из них PDF |
 | `assets/site.css`, `assets/site.js` | Стили, меню, галерея-лайтбокс, загрузка видео и 3D по клику |
 | `assets/img/` | Картинки в WebP (полный размер и `-sm` для превью) |
 | `tools/build.py` | Генератор страниц: **все тексты и списки работ лежат здесь** |
@@ -28,10 +28,10 @@
 В начале `tools/build.py` есть две строки: `YANDEX_METRIKA_ID` и `GOOGLE_ANALYTICS_ID`.
 Впишите номер счётчика в кавычки и пересоберите страницы: код счётчика появится на всех страницах.
 
-## Русское резюме
+## Резюме
 
-Текст лежит в `tools/cv/cv-ru.html`. После правки запустите `node tools/cv/make-pdf.js`
-(нужен Playwright): PDF в `assets/cv/` обновится.
+Тексты лежат в `tools/cv/cv-en.html` (английское) и `tools/cv/cv-ru.html` (русское). После правки
+запустите `node tools/cv/make-pdf.js` (нужен Playwright): оба PDF в `assets/cv/` обновятся.
 
 ## Публикация на GitHub Pages (бесплатно)
 
