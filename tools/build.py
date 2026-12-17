@@ -174,20 +174,20 @@ V2 = {
     "open": {"en": "Open live", "ru": "Открыть вживую"},
     "demo": {"en": "Demo", "ru": "Демо"},
     "case": {"en": "Client project", "ru": "Проект для клиента"},
-    "live_label": {"en": "Live — try it right here", "ru": "Вживую — попробуйте прямо здесь"},
+    "live_label": {"en": "Demo — try it right here", "ru": "Демо — попробуйте прямо здесь"},
     "title": {"en": "Interactive 3D for real estate — Viktor Karneev", "ru": "Интерактивное 3D для недвижимости — Виктор Карнеев"},
 }
-V2_FEATURED = {
-    "src": XR + "/catalog/alphecca",
-    "title": {"en": "Alphecca — sales catalog with a night map", "ru": "Alphecca — каталог продаж с ночной картой"},
-    "desc": {"en": "A tower catalog: facade, floor plans, apartment cards, comparison and a map.",
-             "ru": "Каталог башни: фасад, поэтажные планы, карточки квартир, сравнение и карта."},
+# Live scene embedded right on the page (light, has its own "view in 3D" button)
+V2_APARTMENT = {
+    "src": XR + "/apartment/index.html",
+    "title": {"en": "Interactive apartment", "ru": "Интерактивная квартира"},
+    "desc": {"en": "A WebGL apartment presentation: rotate, zoom and walk through the space.",
+             "ru": "WebGL-презентация квартиры: вращайте, приближайте и осматривайте планировку."},
 }
 V2_SECTIONS = [
     {"title": {"en": "Sales catalogs", "ru": "Каталоги продаж"},
      "sub": {"en": "The whole building on one screen: facade, floors, apartments, table and map, with filters by rooms, area, price and floor.",
              "ru": "Весь дом на одном экране: фасад, этажи, квартиры, таблица и карта, с фильтрами по комнатам, площади, цене и этажу."},
-     "featured": V2_FEATURED,
      "cases": [
          {"poster": "scenes/union-tower", "tag": "demo", "live": XR + "/catalog/union-tower/",
           "title": {"en": "Union Tower — catalog with 360° spins and a map", "ru": "Union Tower — каталог со спинами и картой"},
@@ -195,8 +195,8 @@ V2_SECTIONS = [
                    "ru": "Жилой комплекс с вращением здания на 360°, этажами, таблицей квартир и картой."}},
      ]},
     {"title": {"en": "3D maps", "ru": "3D-карты"},
-     "sub": {"en": "Location, surroundings and routes: the project on a real map with distances and travel time, in day and night modes.",
-             "ru": "Локация, окружение и маршруты: проект на настоящей карте с расстояниями и временем в пути, в дневном и ночном режиме."},
+     "sub": {"en": "The project on a real map. Every object is placed by exact geographic coordinates, and routes to points of interest are built in, with distance and travel time. Day and night modes.",
+             "ru": "Проект на настоящей карте. Каждый объект ставится по точным географическим координатам, а до точек интереса прокладываются маршруты с расстоянием и временем в пути. Дневной и ночной режим."},
      "cases": [
          {"poster": "scenes/kura-kura-bali", "tag": "case", "live": "https://www.xrplace.io/scenes/island-bali/",
           "title": {"en": "Kura Kura Bali — 3D map for selling land plots", "ru": "Kura Kura Bali — 3D-карта для продажи участков"},
@@ -211,6 +211,7 @@ V2_SECTIONS = [
     {"title": {"en": "Apartment plans", "ru": "Планировки квартир"},
      "sub": {"en": "Every unit as a furnished top-down plan that opens in 3D with one button. Embedded into the developer’s website.",
              "ru": "Каждая квартира — меблированный план сверху, который одной кнопкой открывается в 3D. Встраивается в сайт застройщика."},
+     "featured": V2_APARTMENT,
      "cases": [
          {"poster": "video/eJZimO2_xic", "tag": "case", "video": "eJZimO2_xic",
           "live": "https://www.xrplace.io/scenes/okto/arthouse/final/index.html?unit=001a", "units": {"a": 29, "b": 19},
@@ -222,10 +223,6 @@ V2_SECTIONS = [
           "title": {"en": "Art Boutique, Bali — apartment selector", "ru": "Art Boutique, Бали — выборщик апартаментов"},
           "desc": {"en": "Apartment presentation with a floor selector for a project in Bali.",
                    "ru": "Презентация апартаментов с выбором этажа для проекта на Бали."}},
-         {"poster": "scenes/apartment", "tag": "demo", "live": XR + "/apartment/index.html",
-          "title": {"en": "Apartment explorer", "ru": "Интерактивная квартира"},
-          "desc": {"en": "A WebGL apartment presentation: rotate, zoom and walk through the space.",
-                   "ru": "WebGL-презентация квартиры: вращайте, приближайте и осматривайте планировку."}},
      ]},
     {"title": {"en": "Virtual walks", "ru": "Виртуальные прогулки"},
      "sub": {"en": "Real-time scenes where the buyer walks through the territory, the building or the interior on their own.",
@@ -246,10 +243,11 @@ V2_SECTIONS = [
           "title": {"en": "A walk through a city district", "ru": "Прогулка по городскому кварталу"},
           "desc": {"en": "A whole city district in real time.",
                    "ru": "Целый квартал в реальном времени."}},
-         {"poster": "video/KpIFWx_GQXo", "tag": "case", "video": "KpIFWx_GQXo",
+         {"poster": "video/KpIFWx_GQXo", "tag": "case", "video": "KpIFWx_GQXo", "live": XR + "/villa/skhai/index.html",
           "title": {"en": "A villa with a finished interior", "ru": "Вилла с готовым интерьером"},
           "desc": {"en": "A presentation of a villa from the outside and inside.", "ru": "Презентация виллы снаружи и внутри."}},
          {"poster": "video/ua0N4ZhShAU", "tag": "case", "video": "ua0N4ZhShAU",
+          "live": XR + "/scenes/hide/house_full/03/index.html#start",
           "title": {"en": "Cottage settlement in Batumi", "ru": "Коттеджный посёлок в Батуми"},
           "desc": {"en": "An interactive presentation of a cottage settlement.", "ru": "Интерактивная презентация коттеджного посёлка."}},
      ]},
@@ -465,13 +463,13 @@ def interactive_v2(lang):
         f = sec.get("featured")
         featured = ""
         if f:
-            featured = (f'<div class="live"><p class="tag">{V2["live_label"][lang]}</p>'
+            featured = (f'<div class="embed"><p class="tag">{V2["live_label"][lang]}</p>'
                         f'<div class="media"><iframe src="{e(f["src"])}" title="{e(f["title"][lang])}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>'
                         f'<h3>{e(f["title"][lang])}</h3><p>{e(f["desc"][lang])}</p></div>')
         cards = "".join(case_card(c, lang) for c in sec["cases"])
         sections += (f'<section class="kind"><p class="eyebrow">{i:02d}</p><h2>{sec["title"][lang]}</h2>'
                      f'<p class="sub">{sec["sub"][lang]}</p>{featured}'
-                     f'<div class="cases{" single" if len(sec["cases"]) == 1 else ""}">{cards}</div></section>')
+                     f'<div class="cases{" top" if len(sec["cases"]) == 1 else ""}">{cards}</div></section>')
     body = f"""<div class="wrap">
 <header class="page-head">
   <p class="eyebrow">{T["portfolio"][lang]}</p>
